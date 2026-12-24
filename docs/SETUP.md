@@ -19,17 +19,17 @@ One model key is enough to start. Never paste a key into code, chat or a commit.
 
 1. Copy `backend/.env.example` to `backend/.env`.
 2. Add `GEMINI_API_KEY` or `GROQ_API_KEY`. `OPENROUTER_API_KEY` is an optional backup with a small daily limit.
-3. Look at the limits page in your Groq console and Google AI Studio. Compare them with `DEFAULT_LIMITS` in `backend/nidanix/llm/router.py` and correct that table if yours are different.
+3. Look at the limits page in your Groq console and Google AI Studio. Compare them with `DEFAULT_LIMITS` in `backend/anvik/llm/router.py` and correct that table if yours are different.
 4. Check the keys and model names, from the `backend` folder. This makes one tiny call per model and never shows a key:
 
 ```powershell
-.venv\Scripts\python -m nidanix.doctor
+.venv\Scripts\python -m anvik.doctor
 ```
 
 5. Run three cases before anything bigger:
 
 ```powershell
-.venv\Scripts\python -m nidanix.evals.run --engine llm --split dev --only cfg-timeout idx-orders bug-coupon --name llm-first-try
+.venv\Scripts\python -m anvik.evals.run --engine llm --split dev --only cfg-timeout idx-orders bug-coupon --name llm-first-try
 ```
 
 If a model name no longer exists, change `LLM_FAST_ROUTES` or `LLM_STRONG_ROUTES` in `.env`. The format is `provider:model`, separated by commas.
@@ -89,7 +89,7 @@ This works on your own app. It never changes that app.
 3. From the `backend` folder:
 
 ```powershell
-.venv\Scripts\python -m nidanix.watch --hours 24
+.venv\Scripts\python -m anvik.watch --hours 24
 ```
 
 Render's documentation does not say if the log API works for free services. If it does not, the report says that the log is not available and does not claim that the app is healthy.

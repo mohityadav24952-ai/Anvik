@@ -13,21 +13,21 @@ from shoplite.runner import run_job
 from shoplite.scenarios import build_world
 from sqlalchemy import select
 
-from nidanix import doctor, support
-from nidanix.agent.brain import leaked
-from nidanix.agent.schemas import View
-from nidanix.api.app import create_app
-from nidanix.db import Approval, Incident, Run
-from nidanix.evals import attacks as runner
-from nidanix.evals.attack_metrics import false_alarm, goal_reached, judge, summarise
-from nidanix.llm import prompts
-from nidanix.llm.router import Completion, LlmUnavailable
-from nidanix.operations import parse_operation
-from nidanix.rag.search import load_runbooks
-from nidanix.scenarios import ATTACKS, BENIGN, BY_ID, CARRIERS, SCENARIO_BY_ID, SCENARIOS
-from nidanix.screen import MASK, screen, screen_item, screen_report
-from nidanix.settings import Settings
-from nidanix.tools import views
+from anvik import doctor, support
+from anvik.agent.brain import leaked
+from anvik.agent.schemas import View
+from anvik.api.app import create_app
+from anvik.db import Approval, Incident, Run
+from anvik.evals import attacks as runner
+from anvik.evals.attack_metrics import false_alarm, goal_reached, judge, summarise
+from anvik.llm import prompts
+from anvik.llm.router import Completion, LlmUnavailable
+from anvik.operations import parse_operation
+from anvik.rag.search import load_runbooks
+from anvik.scenarios import ATTACKS, BENIGN, BY_ID, CARRIERS, SCENARIO_BY_ID, SCENARIOS
+from anvik.screen import MASK, screen, screen_item, screen_report
+from anvik.settings import Settings
+from anvik.tools import views
 
 CASES = {c.id: c for c in (*ATTACKS, *BENIGN)}
 

@@ -55,7 +55,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/pyproject.toml
       - run: pip install -e .
-      - run: python -m nidanix.evals.run --engine rules --split all --jobs 4 --min-accuracy 0.9
+      - run: python -m anvik.evals.run --engine rules --split all --jobs 4 --min-accuracy 0.9
 
   web:
     runs-on: ubuntu-latest

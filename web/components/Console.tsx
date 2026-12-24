@@ -94,12 +94,12 @@ export function Console({ incident, events, load, onDecide, controls, heading: H
           {latest && view.slo && view.topology && (
             <section aria-label="Services" className="map-table order-2 overflow-hidden">
               <ServiceMap window={latest} slo={view.slo} topology={view.topology} focus={view.focus} clues={view.clues} label={view.focusLabel} live={!finished} />
-              <div className="px-4 pt-2 pb-1"><p className="text-sm text-soft">The lantern is the agent. A number on a sign counts the evidence it read there.</p><ServiceNumbers window={latest} /></div>
+              <div className="px-4 pt-2 pb-1"><p className="text-sm text-soft">The lantern is ANVIK. A number on a sign counts the evidence it read there.</p><ServiceNumbers window={latest} /></div>
             </section>
           )}
           {view.slo && <div className="order-3"><HealthStrip windows={view.windows} slo={view.slo} markers={view.markers} /></div>}
           <section aria-labelledby="did" className="panel order-5 flex max-h-[36rem] flex-col overflow-hidden">
-            <h2 id="did" className="border-b border-line px-4 py-3 text-xl">What the agent did</h2>
+            <h2 id="did" className="border-b border-line px-4 py-3 text-xl">What ANVIK did</h2>
             {view.alert && <p className="border-b border-line bg-inset px-4 py-3 text-base leading-snug"><span className="font-bold text-bad">Alert.</span> {view.alert}</p>}
             <Timeline events={events} load={load} />
           </section>

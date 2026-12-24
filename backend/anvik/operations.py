@@ -1,4 +1,4 @@
-"""The complete list of things Nidanix is able to change. Anything else is impossible."""
+"""The complete list of things ANVIK is able to change. Anything else is impossible."""
 
 from __future__ import annotations
 

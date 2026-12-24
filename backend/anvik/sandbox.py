@@ -69,7 +69,7 @@ class SubprocessSandbox:
             return await asyncio.to_thread(self._run, job)
 
     def _run(self, job: dict[str, Any]) -> dict[str, Any]:
-        with tempfile.TemporaryDirectory(prefix="nidanix-") as folder:
+        with tempfile.TemporaryDirectory(prefix="anvik-") as folder:
             source, target = Path(folder, "job.json"), Path(folder, "result.json")
             source.write_text(json.dumps(job), encoding="utf-8")
             try:

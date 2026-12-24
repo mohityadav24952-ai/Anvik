@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { AttackReport, Replay, ReplayCard, Report } from "./types";
 
-/** Recorded files that ship with the site. They are written by `python -m nidanix.evals.publish`. */
+/** Recorded files that ship with the site. They are written by `python -m anvik.evals.publish`. */
 async function read<T>(name: string): Promise<T> {
   return JSON.parse(await readFile(path.join(process.cwd(), "public", "data", name), "utf8")) as T;
 }

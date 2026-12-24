@@ -67,7 +67,7 @@ def last_line(trace: str) -> str:
 
 
 def build_watch_server(app: LiveApp) -> MCPServer:
-    server = MCPServer("nidanix-watch", instructions="Read-only view of one real app.", log_level="ERROR")
+    server = MCPServer("anvik-watch", instructions="Read-only view of one real app.", log_level="ERROR")
 
     @server.tool()
     async def check_health() -> Answer:

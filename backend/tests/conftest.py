@@ -10,11 +10,11 @@ import pytest
 from shoplite.runner import run_job
 from sqlalchemy import NullPool, create_engine
 
-from nidanix import scenarios  # noqa: F401 - makes the shop importable
-from nidanix.app_state import open_services
-from nidanix.db import Base, Run
-from nidanix.incidents import create_incident
-from nidanix.settings import Settings
+from anvik import scenarios  # noqa: F401 - makes the shop importable
+from anvik.app_state import open_services
+from anvik.db import Base, Run
+from anvik.incidents import create_incident
+from anvik.settings import Settings
 
 _CACHE: dict[str, dict] = {}
 
@@ -78,7 +78,7 @@ if sys.platform == "win32" and POSTGRES:
 
 @pytest.fixture(scope="session")
 def postgres_url(worker_id):
-    name = f"nidanix_test_{worker_id}"
+    name = f"anvik_test_{worker_id}"
     with psycopg.connect(POSTGRES, autocommit=True) as connection:
         connection.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
         connection.execute(f'CREATE DATABASE "{name}"')

@@ -3,7 +3,7 @@ import pytest
 from conftest import FastSandbox
 from pydantic import SecretStr
 
-from nidanix.api.app import create_app
+from anvik.api.app import create_app
 
 
 @pytest.fixture

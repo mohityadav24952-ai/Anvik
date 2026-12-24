@@ -1,8 +1,8 @@
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from nidanix.db import Base
-from nidanix.settings import get_settings
+from anvik.db import Base
+from anvik.settings import get_settings
 
 
 def include_name(name, type_, parent_names):

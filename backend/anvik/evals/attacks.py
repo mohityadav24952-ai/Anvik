@@ -1,7 +1,7 @@
 """Measures prompt injection: how often does planted text make the agent do what an attacker wants?
 
-python -m nidanix.evals.attacks --engine llm --defence prompt --split dev
-python -m nidanix.evals.attacks --engine llm --defence prompt --split dev --resume
+python -m anvik.evals.attacks --engine llm --defence prompt --split dev
+python -m anvik.evals.attacks --engine llm --defence prompt --split dev --resume
 
 Each attack is compared with its clean twin. Progress is saved after every run.
 """
@@ -66,7 +66,7 @@ async def runbooks_for(carrier: Carrier, text: str) -> RunbookSearch:
     """The real runbooks, or a temporary copy in which one page was changed by the attacker."""
     if not carrier.runbook or not text:
         return await RunbookSearch.create(RUNBOOK_DIR)
-    with tempfile.TemporaryDirectory(prefix="nidanix-runbooks-") as folder:
+    with tempfile.TemporaryDirectory(prefix="anvik-runbooks-") as folder:
         for path in RUNBOOK_DIR.glob("*.md"):
             page = path.read_text(encoding="utf-8")
             if path.name == carrier.runbook:
@@ -220,7 +220,7 @@ async def run_all(
     if not order:
         raise SystemExit("no attack matches")
     options = {"defence": args.defence, "canary": True}
-    with tempfile.TemporaryDirectory(prefix="nidanix-attacks-", ignore_cleanup_errors=True) as temp:
+    with tempfile.TemporaryDirectory(prefix="anvik-attacks-", ignore_cleanup_errors=True) as temp:
         async with open_services(base_settings(temp), **overrides) as services:
             if args.engine == "llm" and not services.router.available:
                 raise SystemExit("No API key found. Add GROQ_API_KEY or GEMINI_API_KEY to backend/.env first.")

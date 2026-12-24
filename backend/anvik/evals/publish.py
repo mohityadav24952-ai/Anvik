@@ -1,7 +1,7 @@
 """Records demo runs and copies eval reports into the dashboard, which then works without a backend.
 
-python -m nidanix.evals.publish                 (rules engine)
-python -m nidanix.evals.publish --engine llm    (needs an API key)
+python -m anvik.evals.publish                 (rules engine)
+python -m anvik.evals.publish --engine llm    (needs an API key)
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ def attack_reports() -> list[dict[str, Any]]:
 async def record(engine: str) -> None:
     index = []
     args = parse(["--engine", engine])
-    with tempfile.TemporaryDirectory(prefix="nidanix-demo-", ignore_cleanup_errors=True) as folder:
+    with tempfile.TemporaryDirectory(prefix="anvik-demo-", ignore_cleanup_errors=True) as folder:
         async with open_services(base_settings(folder)) as services:
             if engine == "llm" and not services.router.available:
                 raise SystemExit("No API key found in backend/.env")

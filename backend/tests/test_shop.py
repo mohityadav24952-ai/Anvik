@@ -5,8 +5,8 @@ from shoplite.policy import PolicyError, check_source
 from shoplite.runner import run_job
 from shoplite.world import World, release_source, validate_config
 
-from nidanix.scenarios import HARD, SCENARIOS
-from nidanix.tools import views
+from anvik.scenarios import HARD, SCENARIOS
+from anvik.tools import views
 
 FAULTS = [s for s in SCENARIOS if s.fix]
 

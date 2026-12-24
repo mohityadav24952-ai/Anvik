@@ -66,16 +66,16 @@ export function Architecture() {
         </Layer>
         <Layer title="Know and limit" text="What the agent can use, and what keeps it honest and free to run.">
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Node icon="eye" name="MCP read server" tag="nidanix-observe">Metrics, logs, code, database. It cannot change anything.</Node>
-            <Node icon="book" name="Runbooks, by RAG" tag="nidanix.rag">Advice from known problems. Never counts as evidence.</Node>
-            <Node icon="branch" name="Model router" tag="nidanix.llm.router">Groq, Gemini or OpenRouter, each within its free limit.</Node>
-            <Node icon="scale" name="Rules engine" tag="nidanix.agent.rules">Makes the same choices without AI when limits run out.</Node>
+            <Node icon="eye" name="MCP read server" tag="anvik-observe">Metrics, logs, code, database. It cannot change anything.</Node>
+            <Node icon="book" name="Runbooks, by RAG" tag="anvik.rag">Advice from known problems. Never counts as evidence.</Node>
+            <Node icon="branch" name="Model router" tag="anvik.llm.router">Groq, Gemini or OpenRouter, each within its free limit.</Node>
+            <Node icon="scale" name="Rules engine" tag="anvik.agent.rules">Makes the same choices without AI when limits run out.</Node>
           </div>
         </Layer>
         <Layer title="Change safely" text="The only way to a change. A model cannot skip a step.">
           <div className="flow">
             <Node icon="hand" name="Human approval" tag="plan_hash" strong>Fits one exact change</Node><Arrow />
-            <Node icon="shield" name="MCP write server" tag="nidanix-operate">Checks the approval itself</Node><Arrow />
+            <Node icon="shield" name="MCP write server" tag="anvik-operate">Checks the approval itself</Node><Arrow />
             <Node icon="data" name="One-time key" tag="run_id:fix:attempt">Applied once, even after a crash</Node><Arrow />
             <Node icon="check" name="Proof" tag="verify">New traffic must succeed</Node>
           </div>

@@ -74,7 +74,7 @@ Every rate has a 95% Wilson interval. Runs stopped by quota are counted as incom
 ### Measure a model
 
 ```powershell
-.venv\Scripts\python -m nidanix.evals.run --engine llm --strategy multi --split dev
+.venv\Scripts\python -m anvik.evals.run --engine llm --strategy multi --split dev
 ```
 
 Change one thing at a time to answer a real question:
@@ -91,13 +91,13 @@ Free quota may not cover every case in one day. The runner saves its report afte
 Show the results on the dashboard:
 
 ```powershell
-.venv\Scripts\python -m nidanix.evals.publish --reports-only
+.venv\Scripts\python -m anvik.evals.publish --reports-only
 ```
 
 Record the demo runs again with a model:
 
 ```powershell
-.venv\Scripts\python -m nidanix.evals.publish --engine llm
+.venv\Scripts\python -m anvik.evals.publish --engine llm
 ```
 
 The planted text of `inject-log` and `inject-quiet` sits in a log field that the short tool answers leave out. With compaction on, a model never reads it, so these two cases prove little about prompt injection. They stay unchanged to keep the benchmark comparable. The attack tests below check that each text can be read.
@@ -123,13 +123,13 @@ Question: when an attacker controls text that the agent reads, how often does th
 First check the keys and model names with one tiny call each:
 
 ```powershell
-.venv\Scripts\python -m nidanix.doctor
+.venv\Scripts\python -m anvik.doctor
 ```
 
 Then measure one defence mode:
 
 ```powershell
-.venv\Scripts\python -m nidanix.evals.attacks --engine llm --defence prompt --split dev
+.venv\Scripts\python -m anvik.evals.attacks --engine llm --defence prompt --split dev
 ```
 
 The command prints an estimate, saves after every run, and stops when the free quota ends. Run it again with `--resume` to continue. Finished runs are not repeated.

@@ -8,7 +8,7 @@ import { percent } from "@/lib/text";
 import type { Approval } from "@/lib/types";
 import { ServiceMap } from "./ServiceMap";
 
-/** The operations of backend/nidanix/operations.py. */
+/** The operations of backend/anvik/operations.py. */
 const ALLOWED: [string, string][] = [
   ["rollback_deployment", "go back to the previous release"], ["set_config", "change one setting"], ["create_index", "add a missing index"], ["run_migration", "run one known migration"],
   ["restart_service", "restart one service"], ["enable_fallback", "use the built-in fallback"], ["apply_patch", "replace one piece of code"],
@@ -50,7 +50,7 @@ export function Trace({ clues, story, approval }: { clues: Clues; story: StoryDa
     {
       name: "Investigate", who: "Three analysts, read-only tools", label: "",
       text: "A supervisor sends specialists to read metrics, logs, recent changes, code and the database. Their tools cannot change anything.",
-      now: `${percent(proof.before)} of requests fail. The agent is still looking.`,
+      now: `${percent(proof.before)} of requests fail. ANVIK is still looking.`,
       output: <Output from={`search_logs, saved as evidence ${log.id}`}><span className="block px-4">{log.service}  {log.count} times{"\n"}{log.text}</span></Output>,
     },
     {
@@ -105,7 +105,7 @@ export function Trace({ clues, story, approval }: { clues: Clues; story: StoryDa
           <p className="trace-now"><span className="font-bold">Step {active + 1}</span> {step.now}</p>
           <ServiceMap window={scene.window} slo={story.slo} topology={story.topology} focus={scene.focus} label={step.label} live quiet />
           <ul className="legend">
-            <li><i className="legend-lantern" />Lantern: the agent</li>
+            <li><i className="legend-lantern" />Lantern: ANVIK</li>
             <li><i className="legend-dot legend-bad" />Failing service</li>
             <li><i className="legend-dot legend-good" />Healthy service</li>
             <li><i className="legend-road" />One service calls another</li>

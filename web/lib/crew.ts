@@ -16,7 +16,7 @@ const CREW: Record<Strategy, string[]> = {
   smart: ["bundle", "diagnostician", "check", "critic", "remediator"],
 };
 
-/** Who works on the case now, and what each role did so far. It follows the order of the workflow in backend/nidanix/agent/workflow.py. */
+/** Who works on the case now, and what each role did so far. It follows the order of the workflow in backend/anvik/agent/workflow.py. */
 export function buildCrew(events: RunEvent[], strategy: Strategy): Member[] {
   let roles = CREW[strategy];
   let active: string | null = null;

@@ -33,7 +33,7 @@ export default async function HowItWorks() {
   const approval = replay && buildView(replay.events).approval;
   return (
     <div className="grid grid-cols-1 gap-20">
-      <PageHead title="From failure to proven recovery">A shop of four services with a real SQL database. We inject a failure, then you watch Nidanix investigate, ask for approval and prove the fix.</PageHead>
+      <PageHead title="From failure to proven recovery">A shop of four services with a real SQL database. We inject a failure, then you watch ANVIK investigate, ask for approval and prove the fix.</PageHead>
       {clues && story && approval && (
         <section aria-labelledby="steps">
           <h2 id="steps" className="text-4xl sm:text-5xl">One failure, step by step</h2>

@@ -3,10 +3,10 @@ import json
 import httpx
 import pytest
 
-from nidanix.agent.schemas import View
-from nidanix.db import Database, LlmCall
-from nidanix.llm.prompts import build_prompt, estimate_tokens
-from nidanix.llm.router import Limits, LlmRouter, LlmUnavailable, Route, build_routes, parse_json_object
+from anvik.agent.schemas import View
+from anvik.db import Database, LlmCall
+from anvik.llm.prompts import build_prompt, estimate_tokens
+from anvik.llm.router import Limits, LlmRouter, LlmUnavailable, Route, build_routes, parse_json_object
 
 BIG = Limits(100, 1000, 100_000, 1_000_000)
 
@@ -186,7 +186,7 @@ class ScriptedRouter:
         self.answers, self.prompts = answers, []
 
     async def complete(self, tier, system, user, tokens):
-        from nidanix.llm.router import Completion
+        from anvik.llm.router import Completion
 
         self.prompts.append((tier, system, user))
         answer = self.answers.pop(0)

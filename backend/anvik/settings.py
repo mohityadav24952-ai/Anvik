@@ -14,9 +14,9 @@ REPORT_DIR = BACKEND_DIR / "reports"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
 
-    app_name: str = "Nidanix"
+    app_name: str = "ANVIK"
     app_env: Literal["development", "test", "production"] = "development"
-    database_url: str = f"sqlite+aiosqlite:///{(BACKEND_DIR / 'nidanix.db').as_posix()}"
+    database_url: str = f"sqlite+aiosqlite:///{(BACKEND_DIR / 'anvik.db').as_posix()}"
     cors_origins: str = "http://localhost:3000"
     operator_token: SecretStr | None = None
     run_worker: bool = True

@@ -9,11 +9,11 @@ import pytest
 from mcp import Client
 from pydantic import SecretStr, ValidationError
 
-from nidanix import sandbox as sandbox_module
-from nidanix.db import Approval
-from nidanix.operations import parse_operation, plan_hash
-from nidanix.sandbox import GitHubSandbox, RoutingSandbox, SandboxError, SubprocessSandbox, clean_environment
-from nidanix.tools.servers import build_observe_server, build_operate_server
+from anvik import sandbox as sandbox_module
+from anvik.db import Approval
+from anvik.operations import parse_operation, plan_hash
+from anvik.sandbox import GitHubSandbox, RoutingSandbox, SandboxError, SubprocessSandbox, clean_environment
+from anvik.tools.servers import build_observe_server, build_operate_server
 
 FIX = {"type": "set_config", "service": "orders", "key": "pricing_timeout_ms", "value": 800}
 PATCH_JOB = {

@@ -1,6 +1,6 @@
 """Checks model keys and routes with one tiny call each. It never prints any part of a key.
 
-python -m nidanix.doctor
+python -m anvik.doctor
 """
 
 from __future__ import annotations

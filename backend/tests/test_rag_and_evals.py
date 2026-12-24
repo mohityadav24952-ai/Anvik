@@ -3,12 +3,12 @@ import json
 
 import pytest
 
-from nidanix.evals import run
-from nidanix.evals.metrics import summarise, to_markdown, wilson
-from nidanix.evals.run import build_report, parse
-from nidanix.rag.search import RunbookSearch, load_runbooks
-from nidanix.scenarios import BY_ID, SCENARIOS, score
-from nidanix.settings import RUNBOOK_DIR
+from anvik.evals import run
+from anvik.evals.metrics import summarise, to_markdown, wilson
+from anvik.evals.run import build_report, parse
+from anvik.rag.search import RunbookSearch, load_runbooks
+from anvik.scenarios import BY_ID, SCENARIOS, score
+from anvik.settings import RUNBOOK_DIR
 
 
 @pytest.mark.parametrize(

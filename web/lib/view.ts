@@ -103,16 +103,16 @@ export function buildView(events: RunEvent[]): View {
 /** One sentence that says what the agent does at this moment. */
 export function now(events: RunEvent[], view: View): string {
   const last = events.at(-1);
-  if (!last || view.stage === "waiting") return "Waiting for the agent to start";
+  if (!last || view.stage === "waiting") return "Waiting for ANVIK to start";
   if (view.stage === "approval") return "Cause found. Your decision is needed";
   switch (last.kind) {
-    case "triage": return "The shop is broken. The agent starts looking";
+    case "triage": return "The shop is broken. ANVIK starts looking";
     case "evidence": {
       const where = view.focus ? ` of ${view.focus}` : "";
       return (READING[last.payload.tool] ?? "Reading the evidence{of}").replace("{of}", where);
     }
     case "decision":
-      if (last.payload.role === "diagnostician" && view.diagnosis) return view.diagnosis.service ? `The cause seems to be in ${view.diagnosis.service}` : "The agent has an answer";
+      if (last.payload.role === "diagnostician" && view.diagnosis) return view.diagnosis.service ? `The cause seems to be in ${view.diagnosis.service}` : "ANVIK has an answer";
       if (last.payload.role === "critic") return last.payload.answer.accepted ? "A second agent agrees with the cause" : "A second agent doubts the cause";
       if (last.payload.role === "remediator") return "Choosing the safest fix";
       return "Deciding what to look at next";
@@ -135,7 +135,7 @@ const READING: Record<string, string> = {
   get_database: "Checking the database", get_queries: "Looking for slow queries{of}", search_runbooks: "Looking up known problems",
 };
 const NOW_FINISHED: Record<string, string> = {
-  resolved: "Fixed and proven. The shop works again", no_fault: "Nothing was broken, so nothing was changed", escalated: "The agent could not solve this one",
+  resolved: "Fixed and proven. The shop works again", no_fault: "Nothing was broken, so nothing was changed", escalated: "ANVIK could not solve this one",
   rejected: "Fix rejected. Nothing was changed", failed: "The run stopped early",
 };
 

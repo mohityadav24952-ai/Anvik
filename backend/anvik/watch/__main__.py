@@ -1,6 +1,6 @@
 """Checks a real app once. It only reads.
 
-python -m nidanix.watch --hours 24
+python -m anvik.watch --hours 24
 """
 
 from __future__ import annotations

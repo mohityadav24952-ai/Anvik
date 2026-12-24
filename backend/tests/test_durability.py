@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select, update
 
-from nidanix.db import Action, EnvironmentEvent, LlmCall, Run, now
-from nidanix.operations import plan_hash
-from nidanix.store import LeaseLost
+from anvik.db import Action, EnvironmentEvent, LlmCall, Run, now
+from anvik.operations import plan_hash
+from anvik.store import LeaseLost
 
 
 class Crash(BaseException):

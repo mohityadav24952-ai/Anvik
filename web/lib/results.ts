@@ -42,7 +42,7 @@ export function sameCases(groups: Group[]): { one: Group; team: Group } | null {
   return null;
 }
 
-/** Wilson 95% interval, the same formula as in backend/nidanix/evals/metrics.py. */
+/** Wilson 95% interval, the same formula as in backend/anvik/evals/metrics.py. */
 export function wilson(passed: number, total: number): [number, number] {
   const z = 1.96;
   const p = passed / total;

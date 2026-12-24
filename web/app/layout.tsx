@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Anek_Devanagari, Anek_Latin, Rozha_One } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NAME, REPO_URL } from "@/lib/config";
+import { NAME, REPO_URL, TAGLINE } from "@/lib/config";
 import { PhoneMenu } from "@/components/PhoneMenu";
 import { THEME_SCRIPT, ThemeSwitch } from "@/components/ThemeSwitch";
 import "./globals.css";
@@ -15,8 +15,8 @@ const body = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const PAGES: [string, string][] = [["/how-it-works", "How it works"], ["/#recordings", "Investigations"], ["/evals", "Test results"], ["/real-app", "Try on a real app"]];
 
 export const metadata: Metadata = {
-  title: { default: `${NAME}: an AI agent that repairs a broken shop`, template: `%s | ${NAME}` },
-  description: "Watch an AI agent find why a service broke, ask a human before fixing it, and prove that it recovered.",
+  title: { default: `${NAME}: ${TAGLINE}`, template: `%s | ${NAME}` },
+  description: `${NAME} is an AI agent. Watch it find why a service broke, ask a human before fixing it, and prove that it recovered.`,
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -28,7 +28,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20">
           <div className="top-bar text-[#f9ede6]">
             <div className="mx-auto flex max-w-7xl items-center px-4 sm:px-6">
-              <Link href="/" className="mr-auto flex items-baseline gap-3 wide py-2.5 font-paint text-2xl outline-white sm:text-3xl">{NAME}<span lang="hi" className="hidden text-xl text-[#ecc27a] sm:inline sm:text-2xl">निदान</span></Link>
+              <Link href="/" className="mr-auto flex items-baseline gap-3 wide py-2.5 font-paint text-2xl outline-white sm:text-3xl">{NAME}<span lang="hi" className="hidden text-xl text-[#ecc27a] sm:inline sm:text-2xl">अन्वीक्षण</span></Link>
               <nav aria-label="Main" className="flex text-base font-semibold whitespace-nowrap sm:[font-stretch:116%]">
                 <PhoneMenu links={PAGES} />
                 {PAGES.map(([href, name]) => <Link key={href} className="hidden px-4 py-3 outline-white hover:underline hover:underline-offset-8 lg:block" href={href}>{name}</Link>)}
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <main id="main" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">{children}</main>
         <footer className="foot text-[#f9ede6]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-3 px-4 py-8 sm:px-6">
-            <p className="max-w-xl">{NAME} comes from the Hindi word <span lang="hi">निदान</span> (nidan), diagnosis. The shop is a simulation, built to be broken.</p>
+            <div className="max-w-xl"><p className="font-paint text-2xl">{TAGLINE}</p><p className="mt-1">{NAME} is an AI agent. Its name comes from the Sanskrit word <span lang="hi">अन्वीक्षण</span> (anvikshan), careful examination. The shop is a simulation, built to be broken.</p></div>
             <p><Link className="underline underline-offset-4 outline-white" href="/real-app">Try on a real app</Link></p>
             <p>Built by Mohit Kumar Yadav{REPO_URL && <>. <a className="underline underline-offset-4 outline-white" href={REPO_URL}>Source code</a></>}</p>
           </div>

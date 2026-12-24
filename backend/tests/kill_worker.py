@@ -8,8 +8,8 @@ sys.path[:0] = [str(Path(__file__).parents[1]), str(Path(__file__).parents[2] / 
 
 from conftest import FastSandbox  # noqa: E402
 
-from nidanix.app_state import open_services  # noqa: E402
-from nidanix.settings import Settings  # noqa: E402
+from anvik.app_state import open_services  # noqa: E402
+from anvik.settings import Settings  # noqa: E402
 
 
 def pause(point: str) -> None:

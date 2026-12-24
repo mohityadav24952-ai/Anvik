@@ -26,15 +26,15 @@ On a free host the worker runs inside the API process. It takes work only from t
 | Folder | Job |
 |---|---|
 | `shop/shoplite` | The shop we break. Standard library only. Knows nothing about AI. |
-| `backend/nidanix/agent/workflow.py` | The LangGraph steps |
-| `backend/nidanix/agent/brain.py` | Gets one decision, validates it, saves it |
-| `backend/nidanix/llm` | Prompts, compaction, provider router |
-| `backend/nidanix/tools` | The two MCP servers and the tool summaries |
-| `backend/nidanix/store.py` | Queue, leases, timeline, approvals |
-| `backend/nidanix/worker.py` | Runs one job safely |
-| `backend/nidanix/sandbox.py` | Runs the shop away from secrets |
-| `backend/nidanix/evals` | Measures the agent and records demos |
-| `backend/nidanix/watch` | Read-only check of a real app |
+| `backend/anvik/agent/workflow.py` | The LangGraph steps |
+| `backend/anvik/agent/brain.py` | Gets one decision, validates it, saves it |
+| `backend/anvik/llm` | Prompts, compaction, provider router |
+| `backend/anvik/tools` | The two MCP servers and the tool summaries |
+| `backend/anvik/store.py` | Queue, leases, timeline, approvals |
+| `backend/anvik/worker.py` | Runs one job safely |
+| `backend/anvik/sandbox.py` | Runs the shop away from secrets |
+| `backend/anvik/evals` | Measures the agent and records demos |
+| `backend/anvik/watch` | Read-only check of a real app |
 | `web` | Dashboard. `lib/view.ts` turns events into the screen, `lib/crew.ts` shows which agent is working, and `lib/results.ts` adds up the eval reports. |
 
 ## The demo shop
@@ -129,5 +129,5 @@ It uses one model and not the team, because the team was not better in the pract
 Use the read tools from another MCP client, from the `backend` folder:
 
 ```powershell
-.venv\Scripts\python -m nidanix.tools.serve --scenario idx-stock
+.venv\Scripts\python -m anvik.tools.serve --scenario idx-stock
 ```

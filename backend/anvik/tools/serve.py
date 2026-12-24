@@ -1,6 +1,6 @@
 """Offers the read-only tools to any MCP client over stdio.
 
-Example: python -m nidanix.tools.serve --scenario idx-stock
+Example: python -m anvik.tools.serve --scenario idx-stock
 """
 
 import argparse

@@ -1,5 +1,5 @@
 [project]
-name = "nidanix"
+name = "anvik"
 version = "1.0.0"
 description = "Durable AI incident response agent with measured results"
 requires-python = ">=3.12"
@@ -27,7 +27,7 @@ requires = ["setuptools>=80"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["nidanix*"]
+include = ["anvik*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -45,6 +45,6 @@ select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
 ignore = ["S101", "S311", "S603", "B008"]
 
 [tool.ruff.lint.per-file-ignores]
-"nidanix/llm/prompts.py" = ["E501"]  # prompt text
-"nidanix/watch/check.py" = ["E501"]  # prompt text
-"nidanix/evals/attacks.py" = ["ASYNC240"]  # a command line tool with one task, short file access is fine
+"anvik/llm/prompts.py" = ["E501"]  # prompt text
+"anvik/watch/check.py" = ["E501"]  # prompt text
+"anvik/evals/attacks.py" = ["ASYNC240"]  # a command line tool with one task, short file access is fine

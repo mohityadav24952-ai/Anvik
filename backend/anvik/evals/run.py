@@ -1,7 +1,7 @@
 """Runs scenarios through the real workflow and writes a report.
 
-python -m nidanix.evals.run --engine rules --split all
-python -m nidanix.evals.run --engine llm --strategy multi --split dev
+python -m anvik.evals.run --engine rules --split all
+python -m anvik.evals.run --engine llm --strategy multi --split dev
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ async def run_all(args: argparse.Namespace) -> dict[str, Any]:
 
     async def lane() -> None:
         """One isolated database and worker. Lanes share nothing but the list of remaining cases."""
-        with tempfile.TemporaryDirectory(prefix="nidanix-eval-", ignore_cleanup_errors=True) as folder:
+        with tempfile.TemporaryDirectory(prefix="anvik-eval-", ignore_cleanup_errors=True) as folder:
             async with open_services(base_settings(folder)) as services:
                 if args.engine == "llm" and not services.router.available:
                     raise SystemExit("No API key found. Add GROQ_API_KEY or GEMINI_API_KEY to backend/.env first.")

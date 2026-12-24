@@ -1,10 +1,10 @@
-# Nidanix blueprint
+# ANVIK blueprint
 
-This is the source of truth for the project. If code and this file disagree, one of them is a bug. The name comes from *nidan*, the Hindi word for diagnosis.
+This is the source of truth for the project. If code and this file disagree, one of them is a bug. The name comes from *anvikshan* (अन्वीक्षण), a Sanskrit word for careful examination.
 
 ## 1. Goal
 
-When a service breaks, Nidanix investigates it, names the root cause with evidence, proposes a fix, waits for a human, applies the fix exactly once, and proves the service recovered.
+When a service breaks, ANVIK investigates it, names the root cause with evidence, proposes a fix, waits for a human, applies the fix exactly once, and proves the service recovered.
 
 It must demonstrate two skills:
 

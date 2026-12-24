@@ -33,7 +33,7 @@ export function buildStory(id: string, replay: Replay): StoryData | null {
     id, engine: incident.engine, slo, topology,
     beats: [
       { title: "The shop breaks", text: slow ? `The slowest pages now need ${show(broken)}.` : `${show(broken)} of requests fail.`, window: broken, focus: null },
-      { title: "The agent finds the cause", text: `${CATEGORY[diagnosis.category]}, in ${cause}.`, window: broken, focus: cause },
+      { title: "ANVIK finds the cause", text: `${CATEGORY[diagnosis.category]}, in ${cause}.`, window: broken, focus: cause },
       { title: "A human approves the fix", text: `${approval.title}.`, window: broken, focus: cause },
       { title: "The shop works again", text: `${slow ? "Slowest pages" : "Failed requests"}: ${show(broken)} before, ${show(fixed)} after.`, window: fixed, focus: null },
     ],

@@ -3,7 +3,7 @@
 import pytest
 from test_llm import FIX, GOOD, ScriptedRouter
 
-from nidanix.scenarios import find
+from anvik.scenarios import find
 
 SURE = {"category": "bad_config", "service": "orders", "confidence": 0.9, "cause": "too low", "evidence": ["E3"]}
 YES, NO = {"accepted": True}, {"accepted": False, "problem": "read the settings first"}

@@ -1,12 +1,12 @@
 # Render blueprint for the free plan. Values marked "sync: false" are typed in the Render dashboard.
 services:
   - type: web
-    name: nidanix-api
+    name: anvik-api
     runtime: python
     plan: free
     rootDir: .
     buildCommand: pip install -e backend
-    startCommand: cd backend && python -m alembic upgrade head && python -m nidanix
+    startCommand: cd backend && python -m alembic upgrade head && python -m anvik
     healthCheckPath: /healthz
     envVars:
       - { key: PYTHON_VERSION, value: 3.12.11 }

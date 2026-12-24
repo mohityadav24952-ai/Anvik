@@ -5,7 +5,7 @@ from alembic.config import Config
 from conftest import POSTGRES
 from sqlalchemy import text
 
-from nidanix.settings import BACKEND_DIR
+from anvik.settings import BACKEND_DIR
 
 
 def test_migrations_match_the_models(settings):

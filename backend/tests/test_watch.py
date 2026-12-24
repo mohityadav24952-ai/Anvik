@@ -8,11 +8,11 @@ from httpx import ASGITransport
 from mcp import Client
 from pydantic import SecretStr
 
-from nidanix.api import app as api
-from nidanix.watch.check import Step, check_app, fault, public_status
-from nidanix.watch.redact import redact, redact_value
-from nidanix.watch.server import build_watch_server, own_frames, same_file
-from nidanix.watch.sources import LiveApp, ReadOnlyClient, Target, parse_line
+from anvik.api import app as api
+from anvik.watch.check import Step, check_app, fault, public_status
+from anvik.watch.redact import redact, redact_value
+from anvik.watch.server import build_watch_server, own_frames, same_file
+from anvik.watch.sources import LiveApp, ReadOnlyClient, Target, parse_line
 
 BAD, OLD = "bad1234" + "0" * 33, "old5678" + "0" * 33
 TRACE = """Traceback (most recent call last):

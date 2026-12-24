@@ -39,7 +39,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
-      - run: python -m nidanix.evals.run --engine llm --strategy "$STRATEGY" --suite "$SUITE" --split "$SPLIT" --compaction "$COMPACTION" --rag "$RAG"
+      - run: python -m anvik.evals.run --engine llm --strategy "$STRATEGY" --suite "$SUITE" --split "$SPLIT" --compaction "$COMPACTION" --rag "$RAG"
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -1,4 +1,4 @@
-"""Starts the API and worker: python -m nidanix"""
+"""Starts the API and worker: python -m anvik"""
 
 import asyncio
 import os
@@ -9,7 +9,7 @@ import uvicorn
 
 def main() -> None:
     config = uvicorn.Config(
-        "nidanix.api.app:create_app",
+        "anvik.api.app:create_app",
         factory=True,
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "8000")),

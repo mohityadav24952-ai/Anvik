@@ -26,7 +26,7 @@ def _answer(result: views.Answer) -> dict[str, Any]:
 
 
 def build_observe_server(snapshot: Callable[[], Awaitable[dict]], runbooks: RunbookSearch | None) -> MCPServer:
-    server = MCPServer("nidanix-observe", instructions="Read-only telemetry for one incident.", log_level="ERROR")
+    server = MCPServer("anvik-observe", instructions="Read-only telemetry for one incident.", log_level="ERROR")
 
     @server.tool()
     async def get_overview() -> dict[str, Any]:
@@ -103,7 +103,7 @@ def build_operate_server(
     database: Database, environments: EnvironmentService, environment_id: str, run_id: str
 ) -> MCPServer:
     server = MCPServer(
-        "nidanix-operate", instructions="Changes the environment. Needs human approval.", log_level="ERROR"
+        "anvik-operate", instructions="Changes the environment. Needs human approval.", log_level="ERROR"
     )
 
     @server.tool()

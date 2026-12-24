@@ -1,8 +1,10 @@
-# Nidanix
+# ANVIK
 
-An AI agent that investigates a broken service, names the cause with evidence, asks a human before changing anything, applies the fix once, and proves that the service recovered.
+ANVIK is an AI agent that investigates a broken service, names the cause with evidence, asks a human before changing anything, applies the fix once, and proves that the service recovered.
 
-> The name comes from *nidan*, the Hindi word for diagnosis.
+> **Investigate. Reason. Respond. Recover.**
+>
+> The name comes from *anvikshan* (अन्वीक्षण), a Sanskrit word for careful examination.
 
 **Live demo:** _add the link after deployment_
 
@@ -35,7 +37,7 @@ flowchart LR
 
 ## On a real app: read only
 
-`python -m nidanix.watch` checks an app that is really in use. It reads the app's health pages, its Render log and its public GitHub commits, names a likely cause with evidence, and suggests a fix that a person makes. This mode has no write tool. See [Architecture](docs/ARCHITECTURE.md#read-only-mode-for-a-real-app) and [Setup](docs/SETUP.md#optional-read-a-real-app).
+`python -m anvik.watch` checks an app that is really in use. It reads the app's health pages, its Render log and its public GitHub commits, names a likely cause with evidence, and suggests a fix that a person makes. This mode has no write tool. See [Architecture](docs/ARCHITECTURE.md#read-only-mode-for-a-real-app) and [Setup](docs/SETUP.md#optional-read-a-real-app).
 
 **Built with:** Python, FastAPI, LangGraph, MCP, PostgreSQL or SQLite, Next.js, TypeScript, GitHub Actions. Models come from the free tiers of Groq, Gemini or OpenRouter.
 
@@ -74,7 +76,7 @@ Backend, first terminal:
 cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\python -m nidanix
+.venv\Scripts\python -m anvik
 ```
 
 Dashboard, second terminal:
