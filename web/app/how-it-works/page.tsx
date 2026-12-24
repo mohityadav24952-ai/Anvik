@@ -2,19 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/Shop";
 import { TeamFlow } from "@/components/Workflow";
-import { ServiceMap } from "@/components/ServiceMap";
+import { Trace } from "@/components/Trace";
+import { buildClues } from "@/lib/clues";
 import { getReplay } from "@/lib/data";
 import { buildStory } from "@/lib/story";
+import { buildView } from "@/lib/view";
 
 export const metadata: Metadata = { title: "How it works" };
-
-const STEPS: [string, string][] = [
-  ["Investigate", "A supervisor sends specialists to read metrics, logs, recent changes, code and the database. They can only read."],
-  ["Find the cause", "A diagnostician names one cause and must cite evidence. A critic tries to prove it wrong and can send the team back once."],
-  ["Propose a repair", "The agent picks one change from a short list of seven allowed operations, or says that it found no safe fix."],
-  ["Ask a human", "You see the exact change and approve or reject it. Nothing changes before that."],
-  ["Prove the recovery", "The fix is applied once, and the shop takes new traffic. A fix that did not help is undone. Then the agent tries again or hands over to a human."],
-];
 
 /** What the automatic test test_killed_process_right_after_the_fix does and checks. */
 const CRASH: [string, string][] = [
@@ -35,27 +29,18 @@ const PROMISES = [
 export default async function HowItWorks() {
   const replay = await getReplay("bug-coupon");
   const story = replay && buildStory("bug-coupon", replay);
-  const cause = story?.beats.find((beat) => beat.focus);
+  const clues = replay && buildClues("bug-coupon", replay);
+  const approval = replay && buildView(replay.events).approval;
   return (
     <div className="grid grid-cols-1 gap-20">
-      <PageHead title="From failure to proven recovery">The patient is a small online shop with four services and a real SQL database. We break it on purpose, so we always know the true cause and can check the agent&apos;s answer.</PageHead>
-      <section aria-labelledby="steps" className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <h2 id="steps" className="sr-only">The five steps</h2>
-        <ol>
-          {STEPS.map(([name, text], i) => (
-            <li key={name} className="grid grid-cols-[3.5rem_1fr] border-t-2 border-ink py-5 sm:grid-cols-[6rem_1fr]">
-              <span className="font-paint text-6xl leading-none text-accent sm:text-7xl">{i + 1}</span>
-              <div><h3 className="text-3xl">{name}</h3><p className="mt-1 max-w-xl text-soft">{text}</p></div>
-            </li>
-          ))}
-        </ol>
-        {story && cause && (
-          <figure className="map-table overflow-hidden lg:sticky lg:top-28 lg:self-start">
-            <ServiceMap window={cause.window} slo={story.slo} topology={story.topology} focus={cause.focus} label="cause" live />
-            <figcaption className="px-5 py-4 text-center">Several services fail, but only one is the cause. From a <Link className="link text-ink" href={`/replay/${story.id}`}>recorded run</Link>.</figcaption>
-          </figure>
-        )}
-      </section>
+      <PageHead title="From failure to proven recovery">A shop of four services with a real SQL database. We inject a failure, then you watch Nidanix investigate, ask for approval and prove the fix.</PageHead>
+      {clues && story && approval && (
+        <section aria-labelledby="steps">
+          <h2 id="steps" className="text-4xl sm:text-5xl">One failure, step by step</h2>
+          <p className="mt-4 max-w-3xl text-xl text-soft">The bazaar is the system. Each building is one service, each road is a call between two of them, and the lantern is the agent.</p>
+          <Trace clues={clues} story={story} approval={approval} />
+        </section>
+      )}
       <section aria-labelledby="team">
         <h2 id="team" className="text-4xl sm:text-5xl">Meet the investigation team</h2>
         <p className="mt-4 max-w-3xl text-xl text-soft">Each role has one job and few tools. They share one list of evidence, and one of them is there to disagree.</p>

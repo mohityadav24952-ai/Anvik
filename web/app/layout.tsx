@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <PhoneMenu links={[...PAGES, ["/real-app", "Other project: MargDarshak"]]} />
                 {PAGES.map(([href, name]) => <Link key={href} className="hidden px-4 py-3 outline-white hover:underline hover:underline-offset-8 lg:block" href={href}>{name}</Link>)}
                 {REPO_URL && <a className="hidden px-4 py-3 outline-white hover:underline hover:underline-offset-8 lg:block" href={REPO_URL}>Source code</a>}
-                <Link className="my-2 ml-3 hidden items-center gap-2 rounded-full border border-[#8fc3a4] bg-[#173c2f] px-4 text-[#e4f3e6] outline-white hover:bg-[#23543f] lg:flex" href="/real-app"><span aria-hidden className="size-2 rounded-full bg-[#8fdcae]" />Other project: MargDarshak</Link>
+                <Link className="my-2 ml-3 hidden items-center gap-2 rounded-full border border-white/35 px-4 font-normal text-white/85 outline-white hover:border-white/70 hover:text-white lg:flex" href="/real-app">Other project: MargDarshak</Link>
                 <ThemeSwitch />
               </nav>
             </div>

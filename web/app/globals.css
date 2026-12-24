@@ -163,6 +163,33 @@
   }
   .crew { transition: background-color 250ms; }
   .crew-on { background: color-mix(in oklab, var(--color-accent) 16%, transparent); box-shadow: inset 4px 0 var(--color-accent); }
+  /* The five steps of a run on one brass line. The step in the middle of the window is lit, and the map follows it. */
+  .trace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
+  .trace-now { padding: 0.8rem 1.1rem; background: var(--color-brand); color: #fbeee6; font-size: 1.1rem; line-height: 1.35; min-height: 4.6rem; display: flex; align-items: center; gap: 0.8rem; }
+  .trace-now span { flex: none; color: #ecc27a; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; padding: 0.7rem 1.1rem; font-size: 1rem; }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .legend-lantern { width: 14px; height: 26px; background: url("/bazaar/lantern.webp") center / contain no-repeat; }
+  .legend-dot { width: 13px; height: 13px; border-radius: 50%; } .legend-bad { background: #ff5a45; } .legend-good { background: #35b877; }
+  .legend-road { width: 26px; border-top: 3px dotted var(--road-line); }
+  .spine > li { position: relative; padding: 0 0 3.5rem 4.25rem; }
+  .spine > li:last-child { padding-bottom: 0; }
+  .spine > li::before { content: ""; position: absolute; top: 3rem; bottom: 0; left: 1.45rem; border-left: 3px dotted var(--brass); }
+  .spine > li:last-child::before { display: none; }
+  .spine > .spine-done::before { border-left-style: solid; }
+  .spine-number { position: absolute; top: -0.2rem; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--brass); background: var(--color-panel); color: var(--color-ink); font-family: var(--font-paint); font-size: 1.6rem; line-height: 1; transition: background-color 250ms, color 250ms, box-shadow 250ms; }
+  .spine-done .spine-number { background: var(--color-inset); }
+  .spine-on .spine-number { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 25%, transparent); }
+  .output { margin-top: 1rem; border-radius: 4px; overflow: hidden; border: 1px solid #573a30; background: #180b0e; color: #f3e4da; }
+  .output figcaption { padding: 0.4rem 1rem; border-bottom: 1px solid #573a30; background: #2a141a; color: #e6c9bd; font-size: 1rem; }
+  .output pre { padding: 0.7rem 0; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .diff-out { background: #ff8f8026; color: #ffb1a5; } .diff-in { background: #74d3a026; color: #97e6bb; }
+  @media (width >= 64rem) {
+    .trace { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4rem; margin-top: 3.5rem; }
+    .trace-map { order: 2; position: sticky; top: 5.5rem; align-self: start; }
+    .spine > li { min-height: 25rem; }
+    .spine > li:last-child { min-height: 35rem; }
+  }
   /* A sign on the map opens a small card, for a mouse, a finger or a keyboard. */
   .sign { position: absolute; width: 12.6%; height: 7.4%; translate: -50% -50%; }
   .sign:hover, .sign:focus-within { z-index: 10; }
@@ -191,14 +218,14 @@
   .ghat-text { padding: 1.75rem 1rem 3rem; }
   .ticket { display: inline-flex; align-items: center; min-height: 3.4rem; padding-inline: 1.7rem; font-size: 1.2rem; transition: background-color 160ms, box-shadow 160ms, translate 160ms; }
   .ticket:hover { translate: 0 -2px; box-shadow: inset 0 1px #ffffff40, 0 12px 20px -10px #000b; }
-  [data-theme="night"] .ghat-photo { filter: brightness(0.62) saturate(0.85); }
+  [data-theme="night"] .ghat-photo { filter: brightness(0.8) saturate(0.9); }
   @media (width >= 48rem) {
     .ghat { position: relative; isolation: isolate; min-height: max(46rem, 62vw); }
     .ghat picture { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
     .ghat-photo { height: 100%; object-fit: cover; object-position: 0 0; }
     .ghat picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 72%, var(--color-wall)), radial-gradient(56rem 38rem at 88% 12%, #fbf3e2f2 30%, transparent); }
-    [data-theme="night"] .ghat picture::after { background: linear-gradient(transparent 72%, var(--color-wall)), radial-gradient(60rem 40rem at 88% 12%, #1b1815e0 30%, transparent); }
-    .ghat-text { width: min(50%, 41rem); margin-left: auto; padding: clamp(2.5rem, 5vw, 5rem) max(1.5rem, 50vw - 38.5rem) 0 0; }
+    [data-theme="night"] .ghat picture::after { background: linear-gradient(transparent 72%, var(--color-wall)), radial-gradient(60rem 40rem at 88% 12%, #1b1815d9 22%, transparent); }
+    .ghat-text { width: min(47%, 39rem); margin-left: auto; padding: clamp(2.5rem, 5vw, 5rem) max(1.5rem, 50vw - 38.5rem) 0 0; }
   }
 
   /* A browser window that stands on the water. */
@@ -220,10 +247,10 @@
   @media (width >= 48rem) { .browser { margin-top: clamp(-17rem, -15vw, -7rem); } }
 
   /* Five stops on one line. The line fills with brass as the reader travels down. */
-  .travels { position: relative; display: grid; gap: 4.5rem; margin-top: 3.5rem; padding-left: 3.5rem; }
+  .travels { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4.5rem; margin-top: 3.5rem; padding-left: 3.5rem; }
   .travels::before, .travels::after { content: ""; position: absolute; top: 0.5rem; bottom: 0; left: 1.25rem; width: 0; border-left: 2px dashed var(--color-line); }
   .travels::after { border-left: 2px solid var(--brass); transform-origin: top; scale: 1 0; }
-  .travel-stop { position: relative; display: grid; gap: 1.6rem; }
+  .travel-stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .milestone { position: absolute; z-index: 1; top: -0.15rem; left: -3.5rem; width: 2.6rem; height: 3rem; display: grid; place-items: center; border-radius: 1.3rem 1.3rem 3px 3px; background: linear-gradient(var(--brass) 34%, var(--color-panel) 34%); border: 1px solid var(--brass); color: var(--color-ink); font-family: var(--font-fraunces), serif; font-size: 1.2rem; line-height: 1; padding-top: 0.95rem; }
   .print { justify-self: start; max-width: 100%; padding: 10px 10px 0; background: #fffdf7; color: #554d3d; border-radius: 2px; box-shadow: 0 1px 2px #0004, 0 26px 44px -24px #1a1005cc; transition: rotate 320ms, box-shadow 320ms; }
   .print img { width: 100%; height: auto; }
@@ -290,6 +317,7 @@
 .packet-bad { fill: #ff4a36; stroke: #5a0c06; }
 .board rect { fill: #2a0e16; stroke: #c89a4e; stroke-width: 2.5; transition: fill 600ms ease; }
 .board text { fill: #fdeedd; }
+.plate-good { fill: #6fdca0; } .plate-bad { fill: #ff5a45; } .plate-good, .plate-bad { stroke: #fdeedd; stroke-width: 2; transition: fill 600ms ease; }
 .board .board-good { fill: #86dfae; }
 .board-bad rect { fill: #a81f14; stroke: #ffb3a4; }
 .clue-count circle { fill: #ffd58a; stroke: #6b3d12; stroke-width: 2.5; } .board .clue-count text { fill: #2a0e16; }

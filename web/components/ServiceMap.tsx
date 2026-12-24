@@ -15,6 +15,8 @@ interface Props {
   live?: boolean;
   /** The whole picture, with the empty part on the left that holds a headline. */
   wide?: boolean;
+  /** Only names and a red or green dot, without outside companies. For a small map next to text. */
+  quiet?: boolean;
 }
 
 type Point = readonly [number, number];
@@ -85,6 +87,16 @@ function Board({ name, at: [x, y], problem, outside = false, clues = 0 }: { name
   );
 }
 
+function Plate({ name, at: [x, y], bad }: { name: string; at: Point; bad: boolean }) {
+  return (
+    <g className="board">
+      <rect x={x - 116} y={y - 32} width={232} height={60} rx={6} />
+      <circle cx={x - 94} cy={y - 2} r={10} className={bad ? "plate-bad" : "plate-good"} />
+      <text x={x + 14} y={y + 8} textAnchor="middle" className="wide text-[30px] font-bold">{name}</text>
+    </g>
+  );
+}
+
 /** A real button over each painted sign. Pointing at it or focusing it explains what this shop is. */
 function Sign({ name, at: [x, y], problem, calls, outside = false }: { name: string; at: Point; problem: string; calls: string[]; outside?: boolean }) {
   const side = x < 760 ? "sign-left" : x > 1250 ? "sign-right" : "";
@@ -117,12 +129,12 @@ function Lantern({ at: [x, y], label }: { at: Point; label: string }) {
 }
 
 /** The shop as a bazaar: every service is a building, every call is a road. The lantern is the agent. */
-export function ServiceMap({ window, slo, topology, focus, clues = {}, label = "checking", live = false, wide = false }: Props) {
+export function ServiceMap({ window, slo, topology, focus, clues = {}, label = "checking", live = false, wide = false, quiet = false }: Props) {
   const names = Object.keys(topology) as Service[];
   const problems: Record<string, string> = Object.fromEntries(names.map((name) => [name, trouble(window, slo, name)]));
-  const roads = names.flatMap((from) => topology[from].filter((to) => `${from}>${to}` in ROADS).map((to) => ({ key: `${from}>${to}`, path: ROADS[`${from}>${to}`]!, bad: Boolean(problems[to]) })));
+  const roads = names.flatMap((from) => topology[from].filter((to) => `${from}>${to}` in ROADS && !(quiet && to in OUTSIDE)).map((to) => ({ key: `${from}>${to}`, path: ROADS[`${from}>${to}`]!, bad: Boolean(problems[to]) })));
   const spoken = names.map((name) => `${name}: ${problems[name] || "working"}`).join(". ");
-  const outside = Object.keys(OUTSIDE).filter((name) => names.some((from) => topology[from].includes(name)));
+  const outside = quiet ? [] : Object.keys(OUTSIDE).filter((name) => names.some((from) => topology[from].includes(name)));
   return (
     <div className="town">
       <div className="relative overflow-hidden" style={{ aspectRatio: wide ? `${WIDTH} / ${HEIGHT}` : `${WIDTH - LEFT} / ${HEIGHT}` }}>
@@ -142,7 +154,7 @@ export function ServiceMap({ window, slo, topology, focus, clues = {}, label = "
               </circle>
             )))}
             {outside.map((name) => <Board key={name} name={name} at={OUTSIDE[name]!} problem="" outside />)}
-            {names.map((name) => <Board key={name} name={name} at={PLAN[name].board} problem={problems[name] ?? ""} clues={clues[name]} />)}
+            {names.map((name) => quiet ? <Plate key={name} name={name} at={PLAN[name].board} bad={Boolean(problems[name])} /> : <Board key={name} name={name} at={PLAN[name].board} problem={problems[name] ?? ""} clues={clues[name]} />)}
             <Lantern at={focus ? PLAN[focus].lantern : REST} label={focus ? label : ""} />
           </svg>
           {outside.map((name) => <Sign key={name} name={name} at={OUTSIDE[name]!} problem="" calls={[]} outside />)}
@@ -150,9 +162,9 @@ export function ServiceMap({ window, slo, topology, focus, clues = {}, label = "
         </div>
       </div>
       {/* On a narrow screen the boards show only names, so the exact states stand below. */}
-      <ul className="town-small flex-wrap gap-x-4 px-3 py-2 text-base">
+      {!quiet && <ul className="town-small flex-wrap gap-x-4 px-3 py-2 text-base">
         {names.map((name) => <li key={name} className="inline-block pr-4"><span className="font-bold">{name}</span> <span className={problems[name] ? "text-bad" : "text-good"}>{problems[name] || "open"}</span></li>)}
-      </ul>
+      </ul>}
     </div>
   );
 }
