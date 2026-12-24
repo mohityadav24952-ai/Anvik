@@ -1,6 +1,6 @@
 # Eval report: llm-hard-multi-qwen-price
 
-Engine: **qwen/qwen3.8-27b**. Strategy: multi. Cases: hard, split dev. Compaction: True. RAG: True. Date: 2026-12-24 04:50 UTC.
+Engine: **qwen/qwen3.8-27b**. Strategy: multi. Cases: hard, split dev. Compaction: True. RAG: True. Date: 2026-12-24 06:22 UTC.
 
 | Metric | Result |
 |---|---|
@@ -18,4 +18,4 @@ Engine: **qwen/qwen3.8-27b**. Strategy: multi. Cases: hard, split dev. Compactio
 
 | Scenario | Expected | Answered | Outcome | Correct |
 |---|---|---|---|---|
-| hard-price | storefront / code_bug | storefront / code_bug | failed | yes |
+| hard-price | storefront / code_bug | - / - | failed | no |

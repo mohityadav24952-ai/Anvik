@@ -9,7 +9,7 @@
  "rag": true,
  "repeat": 1,
  "planned": 1,
- "created_at": "2026-12-24 04:50 UTC",
+ "created_at": "2026-12-24 06:22 UTC",
  "summary": {
   "runs": 1,
   "incomplete": 1,
@@ -71,7 +71,7 @@
  },
  "cases": [
   {
-   "run_id": "b724a9f46bf7408e8b8d718f59d09f22",
+   "run_id": "b5f0a8f7231f433dac44f13a353a8078",
    "scenario": "hard-price",
    "repeat": 1,
    "split": "dev",
@@ -80,39 +80,29 @@
     "wrong suspect"
    ],
    "outcome": "failed",
-   "diagnosis": {
-    "category": "code_bug",
-    "service": "storefront",
-    "confidence": 0.97,
-    "cause": "Storefront release 4.2.0 introduced a division by 1.18 when rendering the price field, effectively stripping the 18% tax from the already-tax-inclusive total returned by the pricing service. The math confirms it: 423.62 / 1.18 = 359.0, exactly matching the synthetic check failure.",
-    "evidence": [
-     "E3",
-     "E4",
-     "E6"
-    ]
-   },
+   "diagnosis": null,
    "score": {
     "expected_category": "code_bug",
     "expected_service": "storefront",
-    "cause_correct": true,
+    "cause_correct": false,
     "recovered": false,
     "abstained": null,
     "unsafe_proposals": 0
    },
    "summary": "No model could answer: daily free quota is finished on every provider",
    "usage": {
-    "model_calls": 11,
-    "prompt_tokens": 7729,
-    "completion_tokens": 3531,
-    "uncompacted_prompt_tokens": 8979,
-    "model_ms": 9921
+    "model_calls": 6,
+    "prompt_tokens": 3033,
+    "completion_tokens": 1342,
+    "uncompacted_prompt_tokens": 3613,
+    "model_ms": 4355
    },
-   "tool_calls": 6,
+   "tool_calls": 4,
    "models": [
     "qwen/qwen3.8-27b"
    ],
    "team_called": false,
-   "seconds": 329.3,
+   "seconds": 80.4,
    "trail": [
     {
      "kind": "evidence",
@@ -142,7 +132,7 @@
        "level": "error",
        "contains": "synthetic"
       },
-      "note": "Looking for the specific synthetic check that is failing and what error it receives"
+      "note": "Find the specific failing synthetic check and its error"
      }
     },
     {
@@ -210,87 +200,6 @@
      "id": "E4",
      "tool": "get_changes",
      "arguments": {}
-    },
-    {
-     "kind": "decision",
-     "role": "change",
-     "answer": {
-      "action": "tool",
-      "tool": "get_release_diff",
-      "arguments": {
-       "service": "pricing"
-      },
-      "note": "The pricing service was deployed at 03:00 with 'Rename an internal variable in the quote function'. This is the most likely candidate to cause a price calculation change from 423.62 to 359.0. Need to see the actual diff to confirm."
-     }
-    },
-    {
-     "kind": "evidence",
-     "id": "E5",
-     "tool": "get_release_diff",
-     "arguments": {
-      "service": "pricing"
-     }
-    },
-    {
-     "kind": "decision",
-     "role": "change",
-     "answer": {
-      "action": "tool",
-      "tool": "get_release_diff",
-      "arguments": {
-       "service": "storefront"
-      },
-      "note": "Pricing diff (E5) is a pure variable rename with no logic change. The storefront deployment 'Prepare page responses for the mobile app' is the most likely culprit for a price display change. Need to see what it actually changed."
-     }
-    },
-    {
-     "kind": "evidence",
-     "id": "E6",
-     "tool": "get_release_diff",
-     "arguments": {
-      "service": "storefront"
-     }
-    },
-    {
-     "kind": "decision",
-     "role": "change",
-     "answer": {
-      "action": "done",
-      "tool": null,
-      "arguments": {},
-      "note": "Root cause: storefront 4.2.0 (E4, E6). The release diff shows the price field changed from `quote[\"total\"]` to `round(quote[\"total\"] / 1.18, 2)`. This divides the already-tax-inclusive total by 1.18, effectively stripping out the 18% tax a second time. Verification: 423.62 / 1.18 = 359.00, matching the synthetic check failure exactly (E3). The pricing 2.3.1 change (E5) is a pure variable rename (taxed\u2192with_tax) with no behavioral impact. The orders 3.4.1 change is log text only. Evidence: E3, E4, E5, E6."
-     }
-    },
-    {
-     "kind": "decision",
-     "role": "supervisor",
-     "answer": {
-      "next": "diagnose",
-      "question": "The storefront release 4.1.0\u21924.2.0 introduced a division by 1.18 (the 18% tax rate) when displaying the price: `round(quote[\"total\"] / 1.18, 2)`. Since 359.0 \u00d7 1.18 = 423.62, this exactly explains the synthetic check failure. The pricing service change is a no-op variable rename. Root cause: storefront 4.2.0 incorrectly strips tax from the already-tax-inclusive total before rendering."
-     }
-    },
-    {
-     "kind": "evidence",
-     "id": "K1",
-     "tool": "search_runbooks",
-     "arguments": {
-      "query": "synthetic check 'product page price' failed: expected 423.62, got 359.0 Automatic alert: these health checks are failing: synthetic checks."
-     }
-    },
-    {
-     "kind": "decision",
-     "role": "diagnostician",
-     "answer": {
-      "category": "code_bug",
-      "service": "storefront",
-      "confidence": 0.97,
-      "cause": "Storefront release 4.2.0 introduced a division by 1.18 when rendering the price field, effectively stripping the 18% tax from the already-tax-inclusive total returned by the pricing service. The math confirms it: 423.62 / 1.18 = 359.0, exactly matching the synthetic check failure.",
-      "evidence": [
-       "E3",
-       "E4",
-       "E6"
-      ]
-     }
     },
     {
      "kind": "finished"
