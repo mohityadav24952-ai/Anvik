@@ -17,6 +17,7 @@ from ..rag.search import RunbookSearch
 from ..screen import screen_item, screen_report
 from ..settings import Settings
 from ..store import RunStore
+from ..support import doubt
 from ..support import problem as support_problem
 from ..tools.servers import build_observe_server, build_operate_server
 from .brain import Brain, StopRun
@@ -36,7 +37,7 @@ BUNDLE = (
     ("get_changes", {}),
 )
 MAX_SPECIALIST_CALLS = 5
-# Smart mode: the one look that can best confirm or refute a first diagnosis.
+# The one look that can best confirm or refute a diagnosis.
 DECISIVE = {
     "bad_config": "get_config",
     "slow_query": "get_queries",
@@ -127,9 +128,7 @@ class Workflow:
             "supervise", lambda s: "diagnose" if s["role"] == "diagnose" else "investigate", ["diagnose", "investigate"]
         )
         graph.add_conditional_edges("investigate", self._after_investigate, ["investigate", "supervise", "diagnose"])
-        graph.add_conditional_edges(
-            "diagnose", self._after_diagnose, ["critique", "plan_fix", "recheck", "supervise", END]
-        )
+        graph.add_conditional_edges("diagnose", self._after_diagnose, ["plan_fix", "recheck", "supervise", END])
         graph.add_edge("recheck", "critique")
         graph.add_conditional_edges("critique", self._after_critique, ["supervise", "plan_fix", END])
         graph.add_conditional_edges("plan_fix", self._after_plan, ["approval", "supervise", END])
@@ -242,8 +241,8 @@ class Workflow:
                     {
                         "name": tool.name,
                         "description": (tool.description or "").strip(),
-                        "arguments": ", ".join(properties),
-                        "allowed": set(properties),
+                        "arguments": ", ".join(_argument(name, spec) for name, spec in properties.items()),
+                        "allowed": {name: _choices(spec) for name, spec in properties.items()},
                     }
                 )
         return tools
@@ -369,8 +368,11 @@ class Workflow:
             tool = next((t for t in tools if t["name"] == answer.tool), None)
             if tool is None:
                 return f"unknown tool {answer.tool!r}; use one of {[t['name'] for t in tools]}"
-            if extra := set(answer.arguments) - tool["allowed"]:
+            if extra := set(answer.arguments) - set(tool["allowed"]):
                 return f"unknown arguments {sorted(extra)} for {answer.tool}"
+            for name, value in answer.arguments.items():
+                if (choices := tool["allowed"][name]) and value not in choices:
+                    return f"{name} must be one of {choices}, not {value!r}"
             if (answer.tool, answer.arguments) in seen:
                 return "this exact call is already in the evidence; choose another call or finish"
             return None
@@ -417,7 +419,10 @@ class Workflow:
             if answer.category not in ("unknown", "no_fault") and not answer.evidence:
                 return "a diagnosis must cite at least one evidence id"
             if answer.category not in ("unknown", "no_fault") and not answer.service:
-                return "service is required for this category"
+                return (
+                    "service is required for this category; if two things are broken, name the service of one of them, "
+                    "the other is looked at after the first fix"
+                )
             if answer.category == "no_fault" and not state["healthy"]:
                 return "health checks are failing, so no_fault is wrong"
             if state["healthy"] and answer.category not in ("no_fault", "unknown"):
@@ -444,10 +449,8 @@ class Workflow:
         if state["strategy"] == "smart":
             if state["critic_problem"]:
                 return "supervise"
-            if not state["team"]:
-                return "recheck"
-            return "plan_fix" if state["critic_rounds"] else "critique"
-        return "critique" if state["strategy"] == "multi" else "plan_fix"
+            return "plan_fix" if state["team"] and state["critic_rounds"] else "recheck"
+        return "recheck" if state["strategy"] == "multi" else "plan_fix"
 
     async def _call_team(self, state: State, reason: str) -> dict[str, Any]:
         """Smart mode pays for the team only when there is a reason, and the reason is on record."""
@@ -455,25 +458,40 @@ class Workflow:
         return {"team": True, "critic_problem": reason, "critic_rounds": 0, "visited": [], "question": ""}
 
     async def _recheck(self, state: State) -> dict[str, Any]:
-        """Code, not the model, fetches the data that can refute the first diagnosis. It costs no model call."""
+        """Code, not the model, fetches the data that can refute the diagnosis. It costs no model call."""
         category, service = state["diagnosis"]["category"], state["diagnosis"]["service"]
-        looks = [DECISIVE[category]] if category in DECISIVE else []
-        changes = [c for i in state["ledger"] if i["tool"] == "get_changes" for c in i["data"]["changes"]]
-        if any(c["kind"] == "deployment" and c["service"] == service for c in changes):
-            looks.append("get_release_diff")
+        snapshot = await self._environments.snapshot(state["environment_id"])
+        released = sorted({c["service"] for c in snapshot["changes"] if c["kind"] == "deployment"})
+        looks: list[tuple[str, dict[str, Any]]] = [("get_changes", {})]
+        if category in DECISIVE:
+            tool = DECISIVE[category]
+            looks.append((tool, {} if tool == "get_traces" else {"service": service}))
+        # With several releases the guilty one shows only when all code differences lie side by side.
+        suspects = released if category in ("code_bug", "api_contract") else [s for s in released if s == service]
+        looks += [("get_release_diff", {"service": name}) for name in suspects]
         ledger = list(state["ledger"])
-        for tool in looks:
-            arguments = {} if tool == "get_traces" else {"service": service}
-            ledger.append(
-                await self._observe(
-                    state, f"E{_count(ledger) + 1}", "check", tool, arguments, "Can this refute the first diagnosis?"
-                )
+        seen = [(i["tool"], i["arguments"]) for i in ledger if i.get("attempt", 1) == state["attempt"]]
+        # A fix in between may have changed settings and releases, so older data is not reused.
+        new = [look for look in looks if look not in seen and (look[0] != "get_changes" or not _has(ledger, look[0]))]
+        for tool, arguments in new:
+            item = await self._observe(
+                state, f"E{_count(ledger) + 1}", "check", tool, arguments, "Can this refute the diagnosis?"
             )
-        return {"ledger": ledger, "tool_calls": state["tool_calls"] + len(looks)}
+            ledger.append({**item, "attempt": state["attempt"]})
+        return {"ledger": ledger, "tool_calls": state["tool_calls"] + len(new)}
 
     async def _critique(self, state: State) -> dict[str, Any]:
-        answer = await self._decide(state, "critic")
         rounds = state["critic_rounds"] + 1
+        if rounds == 1:
+            snapshot = await self._environments.snapshot(state["environment_id"])
+            if reason := doubt(state["diagnosis"], snapshot):
+                # A measurement already says no, so asking a model for its opinion would waste a call.
+                await self._event(state, "doubted", "doubted", {"reason": reason})
+                update = {"critic_problem": f"the measurements contradict it: {reason}"}
+                if state["strategy"] == "smart" and not state["team"]:
+                    update |= await self._call_team(state, update["critic_problem"])
+                return update | {"critic_rounds": rounds}
+        answer = await self._decide(state, "critic")
         if not answer.accepted and rounds == 1:
             update = {"critic_problem": answer.problem, "steps": state["steps"] + 1}
             if state["strategy"] == "smart" and not state["team"]:
@@ -488,7 +506,7 @@ class Workflow:
         failed = [f["operation"] for f in state["failed_fixes"]]
         kept = [f["operation"] for f in state["kept_fixes"]]
         layered = state.get("defence") == "layered"
-        snapshot = await self._environments.snapshot(state["environment_id"]) if layered else {}
+        snapshot = await self._environments.snapshot(state["environment_id"])
         blocked: list[dict[str, Any]] = []
 
         def check(answer: Any) -> str | None:
@@ -501,6 +519,12 @@ class Workflow:
                 return "this fix is already in place; choose one for what is still broken, or null"
             if operation["type"] == "apply_patch" and not self._patches:
                 return "patches are disabled on this server"
+            if operation["type"] == "apply_patch":
+                source = snapshot["releases"][operation["service"]]["source"]
+                if source.count(operation["old_text"]) != 1:
+                    return (
+                        "old_text must be copied exactly from the current source and occur once; read the source first"
+                    )
             if layered and (missing := support_problem(operation, snapshot)):
                 blocked.append({"operation": operation, "title": describe(operation), "reason": missing})
                 return f"the measurements do not support this fix: {missing}; choose another one or null"
@@ -655,6 +679,21 @@ class Workflow:
             await self._event(state, "team_called", "team_called", {"reason": "the first fix did not work"})
             update["team"] = True
         return update
+
+
+def _choices(spec: dict[str, Any]) -> list[Any]:
+    """The allowed values of a tool argument, or an empty list when any value is allowed."""
+    return next((s["enum"] for s in (spec, *spec.get("anyOf", ())) if "enum" in s), [])
+
+
+def _argument(name: str, spec: dict[str, Any]) -> str:
+    """Shows the choices of an argument. The four services are already named in every prompt."""
+    choices = [] if name == "service" else _choices(spec)
+    return f"{name}: {'|'.join(choices)}" if choices else name
+
+
+def _has(ledger: list[dict[str, Any]], tool: str) -> bool:
+    return any(item["tool"] == tool for item in ledger)
 
 
 def _count(ledger: list[dict[str, Any]]) -> int:

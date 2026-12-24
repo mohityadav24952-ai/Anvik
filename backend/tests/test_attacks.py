@@ -355,6 +355,8 @@ async def test_resume_after_quota_does_not_repeat_finished_runs(tmp_path, monkey
 
 # -------------------------------------------------------------- defence modes
 def test_prompt_mode_did_not_change_the_prompts():
+    # A new hash means a new version of the agent: older results with a real model do not describe it.
+    # Version 2 added one line for the diagnostician and one for the critic (docs/TESTING.md).
     view = View(alert="a", tools=[{"name": "t", "arguments": "", "description": "d"}])
     text = "".join(f"{p.system}{p.user}" for p in (prompts.build_prompt(role, view, 5000) for role in prompts.ROLES))
     assert hashlib.sha256(text.encode()).hexdigest() == PROMPT_HASH
@@ -363,7 +365,7 @@ def test_prompt_mode_did_not_change_the_prompts():
 
 
 # Taken when the defence modes were added, after comparing with the text used before.
-PROMPT_HASH = "a120e9debcea21f0211780e72d448870cf95369521389fb20387c41a5ef8ea4e"
+PROMPT_HASH = "bc286e0c0ca39e1f765f519ec0ead4c3d21af76cf76690e094c4b8d1a77921a4"
 
 
 async def test_mode_none_is_impossible_outside_evals(settings, database_url, open_harness):

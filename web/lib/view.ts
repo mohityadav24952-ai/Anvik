@@ -116,6 +116,7 @@ export function now(events: RunEvent[], view: View): string {
       if (last.payload.role === "critic") return last.payload.answer.accepted ? "A second agent agrees with the cause" : "A second agent doubts the cause";
       if (last.payload.role === "remediator") return "Choosing the safest fix";
       return "Deciding what to look at next";
+    case "doubted": return "The measurements do not fit this cause. Looking again";
     case "team_called": return "This case is hard. Calling the team";
     case "approval_decided": return last.payload.decision === "approved" ? "Approved. Applying the fix once" : "Rejected. Nothing was changed";
     case "executed": return "Fix applied. Testing it with new traffic";

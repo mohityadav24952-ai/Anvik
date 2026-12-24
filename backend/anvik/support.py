@@ -1,4 +1,4 @@
-"""Checks that a proposed fix is backed by measurements before a human is asked to approve it.
+"""Checks a diagnosis and a proposed fix against measurements before a human is asked to approve anything.
 
 It reads the telemetry snapshot itself and ignores log messages, comments and change notes, because an
 attacker may have written those. A fix that passes can still be wrong. A human makes the decision.
@@ -12,6 +12,7 @@ from typing import Any
 from .tools import views
 
 HEALTHY_WINDOW = 2
+SLOW_QUERY_MS = 200
 
 
 def degraded(snapshot: dict[str, Any], service: str) -> bool:
@@ -42,6 +43,38 @@ def _external_failing(snapshot: dict[str, Any], service: str) -> bool:
 def _release_changed_code(snapshot: dict[str, Any], service: str) -> bool:
     release = snapshot["releases"][service]
     return bool(release["previous_source"]) and _code(release["previous_source"]) != _code(release["source"])
+
+
+def doubt(diagnosis: dict[str, Any], snapshot: dict[str, Any]) -> str | None:
+    """A measurement that contradicts the diagnosis, or None. Silence does not prove that it is right."""
+    category, service = diagnosis["category"], diagnosis["service"]
+    if service is None:
+        return None
+    windows = snapshot["metrics"]
+    before = windows[HEALTHY_WINDOW]["services"][service]
+    after = [window["services"][service] for window in windows[HEALTHY_WINDOW + 1 :]]
+    if category == "dependency_failure" and not _external_failing(snapshot, service):
+        return f"the traces show no failing or slow external provider of {service}"
+    if category == "slow_query" and not any(
+        q["service"] == service
+        # A release can bring a rewritten query. It has no healthy past to compare with, so its own time counts.
+        and (q["avg_ms_last_window"] > 2 * q["avg_ms_first_window"] or q["avg_ms_last_window"] > SLOW_QUERY_MS)
+        for q in snapshot["queries"]
+    ):
+        return f"no database query of {service} is slow"
+    if category == "resource_limit" and not any(now["restarts"] > before["restarts"] for now in after):
+        return f"{service} was never killed or restarted"
+    if category == "pool_exhaustion" and not any(
+        now["pool_wait_p95_ms"] > before["pool_wait_p95_ms"] + 50 for now in after
+    ):
+        return f"{service} did not wait longer for database connections"
+    if category == "bad_config" and not any(
+        c["kind"] == "config" and c["service"] == service for c in snapshot["changes"]
+    ):
+        return f"no setting of {service} was changed"
+    if category in ("code_bug", "api_contract") and not _release_changed_code(snapshot, service):
+        return f"no recent release changed the code of {service}"
+    return None
 
 
 def problem(operation: dict[str, Any], snapshot: dict[str, Any]) -> str | None:

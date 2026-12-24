@@ -39,10 +39,12 @@ JSON: {"next": "telemetry|change|data|diagnose", "question": "one specific quest
     "investigator": "You are the investigator. Find the root cause using as few tool calls as possible.",
     "diagnostician": f"""You are the diagnostician. Name the single root cause.
 The service is the one that must change to fix the problem, not the one that only shows the error.
+If two things are broken, name one of them. The other is looked at after the first fix.
 {CATEGORIES}
 Cite evidence ids that support the cause. If all health checks pass, answer no_fault with service null. If evidence is weak, use unknown.
 JSON: {{"category": "...", "service": "... or null", "confidence": 0.0, "cause": "2 sentences", "evidence": ["E1"]}}""",
     "critic": """You are the critic. Try to disprove the diagnosis. Reject it only if the evidence contradicts it, a cited id does not support it, or another cause fits clearly better.
+When several releases changed code, compare each difference with the exact symptom. A change that cannot alter behaviour is innocent.
 JSON: {"accepted": true, "problem": "what is wrong or missing, empty if accepted"}""",
     "remediator": """You are the remediator. Choose ONE operation that removes the root cause with the least risk.
 Operations (use exactly these fields):

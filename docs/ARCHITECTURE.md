@@ -54,14 +54,14 @@ Two ideas make it useful for testing:
 | supervise | Chooses the next specialist, or decides that evidence is enough |
 | investigate | A specialist makes one read-only tool call per step |
 | diagnose | Names one cause. Unknown evidence IDs are rejected. |
-| critique | Accepts the claim, or sends the team back once |
+| critique | Code first compares the claim with the measurements. If they contradict it, the team goes back at once. Otherwise the critic accepts the claim, or sends the team back once. |
 | plan_fix | Picks one allowed operation, or says that no safe fix exists |
 | approval | The run stops and holds no worker while it waits |
 | execute | Applies the operation through the write server |
 | verify | Sends new traffic and checks health |
 | undo | Reverts a fix that did not help. After two failed fixes a human takes over. |
 | keep | Leaves a fix in place that repaired one check and broke none, then looks for a second fault |
-| recheck | Smart mode only. Code fetches the data that can refute the first diagnosis. |
+| recheck | `smart` and `multi`. Code fetches the data that can refute the diagnosis. For a suspected code bug it reads the difference of every recent release. |
 
 There are four strategies. They share tools and scoring, so the comparison is fair.
 
@@ -77,7 +77,7 @@ There are four strategies. They share tools and scoring, so the comparison is fa
 Any one of these is enough, and the reason is saved in the timeline as `team_called`:
 
 1. The first diagnosis is `unknown`, or its confidence is below 0.6.
-2. The critic rejects it after the second look.
+2. The measurements contradict it (`doubted` in the timeline), or the critic rejects it after the second look.
 3. No safe fix is found.
 4. The first fix did not work.
 

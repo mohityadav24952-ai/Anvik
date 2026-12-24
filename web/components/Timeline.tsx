@@ -69,6 +69,8 @@ function describe(event: RunEvent, load: LoadEvidence): { who: string; body: Rea
       return { who: "Fix undone", tone: "wait", body: <p>{event.payload.detail}</p> };
     case "kept":
       return { who: "Fix kept", tone: "wait", body: <p>{event.payload.title}. It helped, but something else is still broken.</p> };
+    case "doubted":
+      return { who: "Measured check", tone: "wait", body: <p>This cause does not fit: {event.payload.reason}.</p> };
     case "team_called":
       return { who: "Team called", body: <p>{event.payload.reason.charAt(0).toUpperCase() + event.payload.reason.slice(1)}</p> };
     case "finished": {

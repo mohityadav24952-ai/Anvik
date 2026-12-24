@@ -59,6 +59,22 @@ A10 checks the controls around a model. Whether a real model is tempted by plant
 
 A real model solved every core `dev` case with the simplest strategy, so those cases cannot show whether a team helps. `shop/shoplite/hard.py` adds 10 cases, 5 `dev` and 5 `holdout`. They are separate from the 26, so older results stay comparable.
 
+### Version 2: what the wrong practice runs taught us
+
+Version 1 is commit `0236ddd`. Its final exam runs on a frozen copy, so later changes cannot touch it. Version 2 was made from wrong **practice** runs only:
+
+| What went wrong in version 1 | What version 2 does |
+|---|---|
+| The model blamed something the measurements rule out, and the critic agreed | Code compares the claim with the measurements before the critic is asked (`support.doubt`) |
+| The team blamed the wrong release without reading any code | For a suspected code bug, code collects the difference of every recent release |
+| With two faults at once the model named no service, and the run ended | The prompt and the error message say: name one, the other comes after the first fix |
+| Tool calls were wasted on values that do not exist, such as `level: ERROR` | The model sees the allowed values, and a wrong value costs no tool call |
+| A patch with made-up source text reached the human | A patch must quote the current source exactly |
+
+`oneshot` stays the simple baseline. It gets the clearer wording and the patch check, but no second look.
+
+The exam cases of version 1 cannot be an unseen exam for version 2 once their results have been read. Version 2 needs new cases for that.
+
 | Difficulty | What makes it hard |
 |---|---|
 | Wrong suspect | The release that sounds guilty is harmless |

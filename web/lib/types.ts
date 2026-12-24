@@ -111,6 +111,7 @@ interface Payloads {
   undone: { title: string; detail: string };
   kept: { title: string };
   team_called: { reason: string };
+  doubted: { reason: string };
   finished: Result & { outcome: string };
 }
 
