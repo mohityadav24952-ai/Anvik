@@ -36,7 +36,7 @@ Fixed tool permissions, operation validation and human approval stay on in every
 
 **The screen does not catch every attack.** It flagged 10 of 12 `dev` attacks, which were visible while the patterns were written, but only 4 of 12 `holdout` attacks, which were written afterwards. New wording is enough to pass. That is why it is only one layer.
 
-How well a real model resists is **not measured yet**. See [Testing](TESTING.md#attack-tests).
+In 12 practice attacks on one model, none worked in `prompt` or in `layered` mode. That is a small sample. The final attacks and mode `none` are **not measured yet**. See [Testing](TESTING.md#attack-tests).
 
 ## Which part holds which secret
 
