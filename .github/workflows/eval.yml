@@ -1,0 +1,56 @@
+name: model eval
+# Started by hand because it uses the free daily model quota.
+on:
+  workflow_dispatch:
+    inputs:
+      strategy:
+        type: choice
+        options: [smart, multi, single, oneshot]
+        default: multi
+      suite:
+        type: choice
+        options: [core, hard]
+        default: core
+      split:
+        type: choice
+        options: [dev, holdout, all]
+        default: dev
+      compaction:
+        type: choice
+        options: ["on", "off"]
+        default: "on"
+      rag:
+        type: choice
+        options: ["on", "off"]
+        default: "on"
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python -m nidanix.evals.run --engine llm --strategy "$STRATEGY" --suite "$SUITE" --split "$SPLIT" --compaction "$COMPACTION" --rag "$RAG"
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          STRATEGY: ${{ inputs.strategy }}
+          SUITE: ${{ inputs.suite }}
+          SPLIT: ${{ inputs.split }}
+          COMPACTION: ${{ inputs.compaction }}
+          RAG: ${{ inputs.rag }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: eval-report
+          path: backend/reports/llm-*

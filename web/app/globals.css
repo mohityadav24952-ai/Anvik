@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* Wine, brass and rose plaster. Green and red are kept for one meaning only: a service works, or it does not. */
+@theme {
+  --color-wall: #f8ebe6;
+  --color-panel: #fffaf7;
+  --color-inset: #f1ddd6;
+  --color-line: #dcbfb8;
+  --color-ink: #2a0e16;
+  --color-soft: #6b474e;
+  --color-street: #ecd2ca;
+  --color-brand: #5c1230;
+  --color-accent: #8c1d48;
+  --color-on-accent: #ffffff;
+  --color-good: #0b6b40;
+  --color-bad: #a8180f;
+  --color-wait: #a86200;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-paint: var(--font-display), Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+/* Colours that only the town uses. Every paint is mixed with --dusk, so one palette serves day and night. */
+:root {
+  color-scheme: light;
+  --dusk: #1b0a12; --dim: 0%; 
+  /* Light falls from above. --lit and --dark shade a surface. */
+  --lit: #ffffffb0; --dark: #c98f7a2e; --brass: #b98a45; --rim: #ffffffd0;
+  --raised: inset 0 1px var(--rim), 0 1px 2px #5a2a1d38, 0 14px 26px -12px #5a2a1d66; --sunk: inset 0 3px 9px #6b35244d, inset 0 -1px #ffffffa8;
+  --hero: #f6dccd; --road-line: #7a2c22;
+  --bazaar: url("/bazaar/day.webp"); --shut-storefront: url("/bazaar/day-storefront.webp"); --shut-orders: url("/bazaar/day-orders.webp"); --shut-pricing: url("/bazaar/day-pricing.webp"); --shut-inventory: url("/bazaar/day-inventory.webp");
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --color-wall: #14090a; --color-panel: #25120f; --color-inset: #311a15; --color-line: #573a30;
+  --color-ink: #f9ede6; --color-soft: #cfb3b1; --color-street: #1e0f15; --color-brand: #3a0c20;
+  --color-accent: #e9b457; --color-on-accent: #2a0e16;
+  --color-good: #74d3a0; --color-bad: #ff8f80; --color-wait: #e9b457;
+  --dim: 30%;
+  --lit: #8a4a3a38; --dark: #06020480; --brass: #a87b3f; --rim: #ffdfa32e;
+  --raised: inset 0 1px var(--rim), 0 2px 3px #0009, 0 20px 34px -14px #000; --sunk: inset 0 4px 12px #000c, inset 0 -1px #ffdfa31f;
+  --hero: #100406; --road-line: #ffd58a;
+  --bazaar: url("/bazaar/night.webp"); --shut-storefront: url("/bazaar/night-storefront.webp"); --shut-orders: url("/bazaar/night-orders.webp"); --shut-pricing: url("/bazaar/night-pricing.webp"); --shut-inventory: url("/bazaar/night-inventory.webp");
+}
+.only-night, [data-theme="night"] .only-day { display: none; }
+[data-theme="night"] .only-night { display: flex; }
+
+@layer base {
+  html { background: url("/bazaar/wall.webp") var(--color-wall); background-blend-mode: soft-light; color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.1875rem; line-height: 1.5; min-height: 100vh; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-paint); font-weight: 400; line-height: 1.06; letter-spacing: 0.002em; text-wrap: balance; }
+  [lang="hi"] { font-family: var(--font-hindi), var(--font-sans); }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  [id] { scroll-margin-top: 7rem; }
+}
+
+@layer components {
+  /* A coloured wall from one edge of the window to the other, without leaving the text column. */
+  .band { position: relative; isolation: isolate; }
+  .band::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(#0000001f, transparent 5rem calc(100% - 5rem), #0000001f), url("/bazaar/wall.webp") var(--band); background-blend-mode: normal, soft-light; box-shadow: inset 0 1px var(--brass), inset 0 -1px var(--brass); }
+  .font-paint { font-weight: 400; }
+  .hero { background: linear-gradient(var(--hero) 82%, var(--color-wall)); }
+  /* The picture melts into the page on its left and lower edge. */
+  @media (width >= 80rem) {
+    .hero { min-height: max(43rem, 52vw); }
+    .hero-picture { width: 88%; mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(#000 80%, transparent); mask-composite: intersect; }
+  }
+  .page-head::before { background: linear-gradient(90deg, var(--color-brand) 38%, transparent 82%), linear-gradient(transparent 70%, var(--color-brand)), url("/bazaar/night.webp") right 30% / max(62rem, 78%) no-repeat var(--color-brand); }
+  .page-head::before { background-blend-mode: normal; }
+  .page-head-board::before { background: linear-gradient(90deg, var(--color-brand) 34%, transparent 80%), url("/bazaar/board.webp") right 88% / max(62rem, 74%) no-repeat var(--color-brand); }
+  .top-bar { background: linear-gradient(#ffffff17, transparent 45%, #00000038), var(--color-brand); border-bottom: 1px solid #c99a50; box-shadow: 0 8px 22px -8px #000b; }
+  .foot { background: linear-gradient(#0007, transparent 3rem), url("/bazaar/wall.webp") var(--color-brand); background-blend-mode: normal, soft-light; border-top: 1px solid #c99a50; }
+  .console-head { background: linear-gradient(90deg, var(--color-brand) 45%, color-mix(in oklab, var(--color-brand) 55%, transparent)), url("/bazaar/night.webp") right 38% / 60% no-repeat var(--color-brand); }
+  /* A dark pane in front of the scene. It is nearly solid, so text on it stays readable. */
+  .glass { border-radius: 8px; border: 1px solid color-mix(in oklab, var(--brass) 55%, transparent); box-shadow: var(--raised); background: color-mix(in oklab, var(--color-panel) 84%, transparent); transition: background-color 160ms, border-color 160ms; }
+  .glass-on { background: color-mix(in oklab, var(--color-panel) 95%, transparent); border-color: color-mix(in oklab, var(--color-accent) 60%, transparent); }
+  button.glass:hover { border-color: var(--color-accent); }
+  .choice { background: color-mix(in oklab, var(--color-inset) 60%, transparent); box-shadow: var(--sunk); display: flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.8rem; border-radius: 8px; border: 1px solid var(--color-line); font-size: 1.0625rem; line-height: 1.2; cursor: pointer; transition: background-color 120ms; }
+  .choice:hover { border-color: var(--color-accent); }
+  .choice:has(:checked) { background: color-mix(in oklab, var(--color-accent) 20%, transparent); border-color: var(--color-accent); font-weight: 650; }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .full-bleed { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); }
+  /* A stone lattice, as in an old window. */
+  .weave { --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23e9b457' stroke-opacity='.13'%3E%3Cpath d='M28 0 56 28 28 56 0 28zM28 14 42 28 28 42 14 28z'/%3E%3Ccircle cx='28' cy='28' r='20'/%3E%3Cpath d='M0 8a8 8 0 0 0 8-8M48 0a8 8 0 0 0 8 8M56 48a8 8 0 0 0-8 8M8 56a8 8 0 0 0-8-8'/%3E%3C/svg%3E"); }
+  /* A dark wine surface. It brings its own text and status colours, so the same parts work on it in both themes. */
+  .slab {
+    --band: var(--color-brand); --color-ink: #fbeee6; --color-soft: #e6c9bd; --color-accent: #ecc27a; --color-on-accent: #2a0e16;
+    --color-inset: #7b2b4a; --color-line: #8d4660; --color-good: #7fdcac; --color-bad: #ffa598; --color-wait: #ecc27a;
+    color: var(--color-ink);
+  }
+  .slab:not(.band) { background: var(--color-brand); }
+  /* On a phone each table row becomes a small list, and every value carries its column name. */
+  @media (width < 40rem) {
+    .cell { display: flex; align-items: baseline; gap: 0.35rem; padding-block: 0.15rem; }
+    .cell::before { content: attr(data-label); width: 9.5rem; color: var(--color-soft); }
+  }
+  .slab.weave-on { background: var(--weave) var(--color-brand); }
+  /* The control room uses more of a wide window than the text pages do. */
+  @media (width >= 80rem) { .room { width: min(100vw - 4rem, 96rem); margin-inline: calc(50% - min(100vw - 4rem, 96rem) / 2); } }
+  /* The detective's board. On a wide screen it is a photo whose felt stretches, while frame, lamp and lantern keep their shape. */
+  .case-board { position: relative; }
+  .case-felt { position: relative; padding: 2rem 1rem; border: 12px solid #5b3020; border-radius: 10px; background: radial-gradient(ellipse 70% 60% at 50% 30%, #2f6a55, transparent), #1a4537; }
+  .case-cards { position: relative; display: grid; gap: 2.25rem; }
+  .case-cards::before { content: ""; position: absolute; inset: 1rem auto 6rem 50%; border-left: 3px solid #e8463a; }
+  .paper, .paper-strong { position: relative; padding: 1.5rem 1.15rem 1.1rem; box-shadow: 0 1px 1px #0006, 0 12px 22px -8px #000a; }
+  .paper { --color-ink: #2a1712; --color-soft: #6a5145; --color-inset: #e9d9bb; --color-good: #0b6240; --color-bad: #a8180f; --color-accent: #8c1d48; --color-on-accent: #ffffff; --color-line: #cdb68d; background: linear-gradient(170deg, #fbf3e0, #f1e4c8); color: var(--color-ink); }
+  .paper-strong { --color-ink: #fff3e6; --color-soft: #ecccc0; --color-accent: #ffd48a; background: linear-gradient(170deg, #7a1c43, #55102f); color: var(--color-ink); }
+  .pin { position: absolute; z-index: 20; top: -9px; left: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb5a8, #d8382c 45%, #8a1710); box-shadow: 1px 4px 4px #0008; }
+  @media (width >= 64rem) {
+    .case-board { padding: 8.6rem 7rem 8.4rem; }
+    .case-board::before { content: ""; position: absolute; inset: 0; border-style: solid; border-width: 8.1rem 6.6rem 17.2rem; border-image: url("/bazaar/board.webp") 168 137 357 fill stretch; border-radius: 12px; overflow: hidden; }
+    .case-felt { padding: 0; border: 0; background: none; border-radius: 0; }
+    .case-cards { position: static; display: block; height: 48rem; }
+    .case-cards::before { display: none; }
+    .pinned { position: absolute; left: var(--x); top: var(--y); width: var(--w); translate: -50% 0; rotate: var(--tilt); transform-origin: top center; }
+  }
+  @media (width >= 80rem) { .case-cards { height: 43rem; } }
+  /* The body typeface has a width axis. The wide cut marks things to read first or to press. */
+  .wide, .button { font-stretch: 116%; letter-spacing: -0.005em; }
+  /* Raised plaster with a thin brass rim. */
+  .panel, .case-file, .map-table { border: 1px solid color-mix(in oklab, var(--brass) 62%, transparent); border-radius: 6px; box-shadow: var(--raised); }
+  .panel, .case-file { background: linear-gradient(165deg, var(--lit), transparent 42%, var(--dark)), url("/bazaar/wall.webp") var(--color-panel); background-blend-mode: normal, soft-light; }
+  .map-table { border-width: 2px; background: var(--color-street); }
+  .case-file { transition: translate 180ms, box-shadow 180ms, border-color 180ms; }
+  .case-file:hover { translate: 0 -3px; border-color: var(--brass); box-shadow: var(--raised), inset 4px 0 var(--brass); }
+  .photo { padding: 5px; background: linear-gradient(145deg, #e8c27a, #8a5d28 45%, #c4954c 70%, #6b4519); border-radius: 5px; box-shadow: 0 4px 10px #0008; }
+  .photo > div { border-radius: 2px; box-shadow: inset 0 0 0 1px #0008; }
+  /* Anything measured stands in a sunken well. */
+  .well { background: color-mix(in oklab, var(--color-inset), var(--color-ink) 4%); box-shadow: var(--sunk); }
+  .bar { background-image: linear-gradient(90deg, #ffffff45, transparent 45%, #00000030); }
+  .track { box-shadow: var(--sunk); }
+  .socket { display: grid; place-items: center; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--color-inset); box-shadow: var(--sunk), 0 0 0 1px color-mix(in oklab, var(--brass) 60%, transparent); }
+  /* The carved frame is cut from the case board. It marks the few things that matter most. */
+  .framed { border: 30px solid #4a2416; border-image: url("/bazaar/frame.webp") 74 round; box-shadow: 0 24px 44px -18px #000c; }
+  @media (width < 40rem) { .framed { border-width: 18px; } }
+  .ledger { background: linear-gradient(165deg, #ffffff14, transparent 40%, #0006), url("/bazaar/wall.webp") var(--color-brand); background-blend-mode: normal, soft-light; }
+  .ledger tbody tr:nth-child(odd) { background: #0000002b; }
+  .decision { --brass: #8a5d28; background: linear-gradient(170deg, #fdf5e2, #ecdcb9); }
+  .stall-sign { color: #ffe2a8; border: 1px solid #c99a50; border-bottom: 0; border-radius: 6px 6px 0 0; background: linear-gradient(#ffffff24, transparent 40%, #0005), url("/bazaar/wall.webp") #5c1230; background-blend-mode: normal, soft-light; text-shadow: 0 2px 2px #0009; }
+  .stall-awning { filter: drop-shadow(0 7px 5px #0007); }
+  .stall-counter { background: radial-gradient(ellipse 75% 60% at 50% 0, color-mix(in oklab, #ffb84d 26%, transparent), transparent), linear-gradient(165deg, var(--lit), transparent 42%, var(--dark)), var(--color-panel); }
+  /* MargDarshak is another project, so it brings its own colours: a travel map in forest green. */
+  .atlas {
+    --color-wall: #dfe9d8; --color-panel: #f7faef; --color-inset: #d5e2cd; --color-line: #a9c2a3; --color-ink: #10291f; --color-soft: #41604f; --color-accent: #1f6a4c; --color-on-accent: #ffffff; --color-good: #14693f; --color-bad: #a8290f;
+    --contour: #8fb08c; --river: #b9d6c6; --font-paint: var(--font-body);
+    background: radial-gradient(#1f6a4c1f 1.5px, transparent 1.6px) 0 0 / 26px 26px, var(--color-wall); color: var(--color-ink);
+  }
+  [data-theme="night"] .atlas { --color-wall: #0b1f18; --color-panel: #143127; --color-inset: #0d261d; --color-line: #315646; --color-ink: #ecf6e8; --color-soft: #aecbb8; --color-accent: #e3b95c; --color-on-accent: #10291f; --color-good: #84dfab; --color-bad: #ff9c85; --contour: #2f5c48; --river: #1d4a3b; background: radial-gradient(#e3b95c17 1.5px, transparent 1.6px) 0 0 / 26px 26px, var(--color-wall); }
+  .atlas h1, .atlas h2, .atlas h3 { font-family: var(--font-body), system-ui, sans-serif; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
+  .sheet { border-radius: 18px; border: 1px solid var(--color-line); background: var(--color-panel); box-shadow: inset 0 1px #ffffff30, 0 18px 34px -18px #04120c99; }
+  .atlas .sheet .button { border-radius: 99px; }
+  .route > li { padding-top: 2rem; }
+  .route > li::before { content: ""; position: absolute; top: 9px; left: 0; right: -2rem; border-top: 4px dashed var(--color-accent); }
+  .route > li:last-child::before { right: 70%; }
+  @media (width < 48rem) { .route > li::before { right: 0; } }
+  .route > li::after { content: ""; position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--color-panel); border: 5px solid var(--color-accent); }
+  .button { box-shadow: inset 0 1px #ffffff40, 0 3px 7px -2px #0008; min-height: 2.75rem; padding: 0.45rem 1.2rem; border-radius: 8px; font-weight: 700; border: 2px solid var(--color-ink); transition: background-color 120ms, color 120ms; }
+  .button:hover:not(:disabled) { background: var(--color-inset); }
+  .button:disabled { opacity: 0.55; }
+  .button:active:not(:disabled) { translate: 0 1px; box-shadow: inset 0 2px 5px #0006; }
+  .button-main { text-shadow: none; background: linear-gradient(#ffffff3d, transparent 48%, #00000026) var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  .button-main:hover:not(:disabled) { background: linear-gradient(#ffffff3d, transparent 48%, #00000026) color-mix(in oklab, var(--color-accent), var(--color-ink) 25%); }
+  .link { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .link:hover { color: var(--color-accent); }
+  .field { width: 100%; min-height: 2.75rem; padding: 0.4rem 0.7rem; background: var(--color-panel); color: var(--color-ink); border: 1px solid var(--color-soft); border-radius: 8px; }
+}
+
+.lamp-live { animation: lamp 1.4s ease-in-out infinite; }
+@keyframes lamp { 50% { opacity: 0.35; } }
+
+/* The bazaar */
+.town { container-type: inline-size; }
+.bazaar-open, .bazaar-shut { background-size: 100% 100%; }
+.bazaar-open { background-image: var(--bazaar); }
+.bazaar-shut { transition: opacity 900ms ease; }
+.bazaar-storefront { background-image: var(--shut-storefront); } .bazaar-orders { background-image: var(--shut-orders); }
+.bazaar-pricing { background-image: var(--shut-pricing); } .bazaar-inventory { background-image: var(--shut-inventory); }
+.road { stroke: var(--road-line); transition: stroke 900ms ease; }
+.road-bad { stroke: #ff4a36; }
+.town-packet { fill: #ffe7b0; stroke: #a8500e; stroke-width: 2; }
+.packet-bad { fill: #ff4a36; stroke: #5a0c06; }
+.board rect { fill: #2a0e16; stroke: #c89a4e; stroke-width: 2.5; transition: fill 600ms ease; }
+.board text { fill: #fdeedd; }
+.board .board-good { fill: #86dfae; }
+.board-bad rect { fill: #a81f14; stroke: #ffb3a4; }
+.lantern { transition: transform 1300ms cubic-bezier(0.5, 0, 0.2, 1); }
+.lantern-label rect { fill: #ffd58a; } .lantern-label text { fill: #2a0e16; }
+.town-small { display: none; }
+@container (width < 660px) { .town-large { display: none; } .town-small { display: block; } }
+
+.beat-bar { transform-origin: left; animation: fill var(--beat) linear; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-live, .beat-bar { animation: none; }
+  .bazaar-shut, .lantern { transition: none; }
+  .town-packet { display: none; }
+}

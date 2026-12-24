@@ -1,0 +1,48 @@
+name: sandbox
+# Runs the demo shop with a patch written by a model. This job must never receive a secret.
+run-name: sandbox ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      payload:
+        description: base64 of the gzipped job
+        required: true
+        type: string
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the request and write the job file
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          [[ "$REQUEST_ID" =~ ^[0-9a-f]{32}$ ]] || exit 1
+          mkdir -p "$RUNNER_TEMP/box"
+          printf '%s' "$PAYLOAD" | base64 -d | gunzip | head -c 2000000 > "$RUNNER_TEMP/box/job.json"
+      - name: Run with an empty environment and no network
+        run: |
+          python="$(python -c 'import sys; print(sys.executable)')"
+          libs="$(dirname "$(dirname "$python")")/lib"
+          sudo unshare --net -- sudo -u "$USER" env -i LD_LIBRARY_PATH="$libs" timeout 120 \
+            "$python" -I -B shop/shoplite/runner.py "$RUNNER_TEMP/box/job.json" "$RUNNER_TEMP/box/result.json"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: result-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/box/result.json
+          retention-days: 1
+          if-no-files-found: error
