@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-panel focus:p-3">Skip to content</a>
         <header className="sticky top-0 z-20">
-          <div className="top-bar text-white">
+          <div className="top-bar text-[#f9ede6]">
             <div className="mx-auto flex max-w-7xl items-center px-4 sm:px-6">
               <Link href="/" className="mr-auto flex items-baseline gap-3 wide py-2.5 font-paint text-2xl outline-white sm:text-3xl">{NAME}<span lang="hi" className="hidden text-xl text-[#ecc27a] sm:inline sm:text-2xl">निदान</span></Link>
               <nav aria-label="Main" className="flex text-base font-semibold whitespace-nowrap sm:[font-stretch:116%]">
@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main id="main" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">{children}</main>
-        <footer className="foot text-white">
+        <footer className="foot text-[#f9ede6]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-3 px-4 py-8 sm:px-6">
             <p className="max-w-xl">{NAME} comes from the Hindi word <span lang="hi">निदान</span> (nidan), diagnosis. The shop is a simulation, built to be broken.</p>
             <p><Link className="underline underline-offset-4 outline-white" href="/real-app">Try on a real app</Link></p>

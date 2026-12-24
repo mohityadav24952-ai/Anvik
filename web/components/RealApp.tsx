@@ -26,11 +26,11 @@ export function RealApp() {
     <div>
       <section aria-labelledby="now" className="sheet flex flex-wrap items-center gap-x-10 gap-y-4 px-6 py-5">
         <h3 id="now" className="mr-auto text-3xl">{status.app} {status.pages.length === 0 ? "has no health page set" : well ? "is answering" : "has a problem"}</h3>
-        <ul className="grid gap-1">
+        <ul className="grid gap-2">
           {status.pages.map((page) => (
-            <li key={page.path} className="flex flex-wrap gap-x-4">
+            <li key={page.path} className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <code className="break-all">{page.path}</code>
-              <span className={page.status === 200 ? "text-good" : "text-bad"}>{page.status === null ? "No answer" : `Answered ${page.status} in ${page.ms} ms`}</span>
+              <span className={page.status === 200 ? "status" : "status status-bad"}>{page.status === null ? "No answer" : `Answered ${page.status} in ${page.ms} ms`}</span>
             </li>
           ))}
         </ul>

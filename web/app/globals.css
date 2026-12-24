@@ -35,10 +35,10 @@
 }
 :root[data-theme="night"] {
   color-scheme: dark;
-  --color-wall: #14090a; --color-panel: #25120f; --color-inset: #311a15; --color-line: #573a30;
-  --color-ink: #f9ede6; --color-soft: #cfb3b1; --color-street: #1e0f15; --color-brand: #3a0c20;
+  --color-wall: #12080d; --color-panel: #1e0e14; --color-inset: #2a151d; --color-line: #4f303b;
+  --color-ink: #f9ede6; --color-soft: #bfa5a0; --color-street: #1e0f15; --color-brand: #3a0c20;
   --color-accent: #e9b457; --color-on-accent: #2a0e16;
-  --color-good: #74d3a0; --color-bad: #ff8f80; --color-wait: #e9b457;
+  --color-good: #6ee7b7; --color-bad: #ff8f80; --color-wait: #e9b457;
   --dim: 30%;
   --lit: #8a4a3a38; --dark: #06020480; --brass: #a87b3f; --rim: #ffdfa32e;
   --raised: inset 0 1px var(--rim), 0 2px 3px #0009, 0 20px 34px -14px #000; --sunk: inset 0 4px 12px #000c, inset 0 -1px #ffdfa31f;
@@ -180,10 +180,10 @@
   .spine-number { position: absolute; top: -0.2rem; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--brass); background: var(--color-panel); color: var(--color-ink); font-family: var(--font-paint); font-size: 1.6rem; line-height: 1; transition: background-color 250ms, color 250ms, box-shadow 250ms; }
   .spine-done .spine-number { background: var(--color-inset); }
   .spine-on .spine-number { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 25%, transparent); }
-  .output { margin-top: 1rem; border-radius: 4px; overflow: hidden; border: 1px solid #573a30; background: #180b0e; color: #f3e4da; }
-  .output figcaption { padding: 0.4rem 1rem; border-bottom: 1px solid #573a30; background: #2a141a; color: #e6c9bd; font-size: 1rem; }
+  .output { margin-top: 1rem; border-radius: 4px; overflow: hidden; border: 1px solid #4f303b; background: #150910; color: #f3e4da; }
+  .output figcaption { padding: 0.4rem 1rem; border-bottom: 1px solid #4f303b; background: #2a141a; color: #e6c9bd; font-size: 1rem; }
   .output pre { padding: 0.7rem 0; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .diff-out { background: #ff8f8026; color: #ffb1a5; } .diff-in { background: #74d3a026; color: #97e6bb; }
+  .diff-out { background: #ff8f8026; color: #ffb1a5; } .diff-in { background: #6ee7b726; color: #97e6bb; }
   @media (width >= 64rem) {
     .trace { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4rem; margin-top: 3.5rem; }
     .trace-map { order: 2; position: sticky; top: 5.5rem; align-self: start; }
@@ -202,12 +202,16 @@
 
   /* The part that touches a real app stands on the night colours of the bazaar, in both themes. */
   .depot, [data-theme="night"] .depot {
-    --color-wall: #14090a; --color-panel: #25120f; --color-inset: #311a15; --color-line: #573a30; --color-ink: #f9ede6; --color-soft: #cfb3b1; --color-accent: #e9b457; --color-on-accent: #2a0e16; --color-good: #74d3a0; --color-bad: #ff8f80;
-    color: var(--color-ink); border-top: 1px solid var(--brass); background: #14090a;
+    --color-wall: #12080d; --color-panel: #1e0e14; --color-inset: #2a151d; --color-line: #4f303b; --color-ink: #f9ede6; --color-soft: #bfa5a0; --color-accent: #e9b457; --color-on-accent: #2a0e16; --color-good: #6ee7b7; --color-bad: #ff8f80;
+    color: var(--color-ink); border-top: 1px solid var(--brass); background: #12080d;
   }
   .target-badge { position: absolute; top: 1.1rem; right: 1.1rem; padding: 0.3rem 0.9rem; border-radius: 4px; border: 1px solid #e9b457; background: #3a0c20; color: #fbeee6; font-size: 1rem; font-weight: 650; }
+  .depot .sheet { border-color: #e9b45740; }
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.1rem 0.8rem; border-radius: 99px; background: #6ee7b71f; color: #86efac; }
+  .status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+  .status-bad { background: #ff8f801f; color: #ffa99c; }
   .route > li { padding-top: 2rem; }
-  .route > li::before { content: ""; position: absolute; top: 10px; left: 0; right: -2rem; border-top: 2px dashed var(--color-accent); }
+  .route > li::before { content: ""; position: absolute; top: 10px; left: 0; right: -2rem; border-top: 1px dashed var(--color-accent); opacity: 0.45; }
   .route > li:last-child::before { right: 70%; }
   @media (width < 48rem) { .route > li::before { right: 0; } }
   .route > li::after { content: ""; position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--color-panel); border: 5px solid var(--color-accent); }
