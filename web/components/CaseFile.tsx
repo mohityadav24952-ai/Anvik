@@ -20,6 +20,7 @@ function Card({ index, title, note, children, strong = false }: { index: number;
   );
 }
 
+const Open = ({ id, evidence }: { id: string; evidence: string }) => <Link className="link" href={`/replay/${id}#${evidence}`}>Open evidence {evidence}</Link>;
 const Big = ({ children, bad }: { children: ReactNode; bad: boolean }) => <span className={`font-paint text-6xl leading-none tabular-nums ${bad ? "text-bad" : "text-good"}`}>{children}</span>;
 
 /** One solved case as a detective's board. Every card holds a real artefact of the recording. */
@@ -30,8 +31,8 @@ export function CaseFile({ clues }: { clues: Clues }) {
     <section className="pt-16" aria-labelledby="case">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <div className="max-w-3xl">
-          <h2 id="case" className="text-4xl sm:text-6xl">How one case was solved</h2>
-          <p className="mt-3 text-xl text-soft">Follow the red thread. Three clues lead to one cause. Every line and number is from the recorded run above.</p>
+          <h2 id="case" className="text-4xl sm:text-5xl">One failure, three clues, one proven fix</h2>
+          <p className="mt-3 text-xl text-soft">Follow the red thread. Every line and number here is from one recorded run. Open a clue to see the moment the agent found it.</p>
         </div>
         <Link className="button" href={`/replay/${clues.id}`}>Watch the full run</Link>
       </div>
@@ -48,10 +49,10 @@ export function CaseFile({ clues }: { clues: Clues }) {
           <Card index={0} title="The alarm" note={clues.alert}>
             <p className="flex items-end gap-3"><Big bad>{percent(proof.before)}</Big><span className="leading-tight">of requests<br />fail</span></p>
           </Card>
-          <Card index={1} title={`The logs point to ${log.service}`} note={`The same line ${log.count} times. Evidence ${log.id}.`}>
+          <Card index={1} title={`The logs point to ${log.service}`} note={<>The same line {log.count} times. <Open id={clues.id} evidence={log.id} /></>}>
             <p className="border-l-4 border-bad bg-inset px-3 py-2 font-mono text-sm leading-relaxed break-words"><strong>{log.service}</strong> {log.text}</p>
           </Card>
-          <Card index={2} title={`Release ${diff.to} removed a check`} note={`${diff.service} ${diff.from} to ${diff.to}. Without a coupon, this code crashes. Evidence ${diff.id}.`}>
+          <Card index={2} title={`Release ${diff.to} removed a check`} note={<>{diff.service} {diff.from} to {diff.to}. Without a coupon, this code crashes. <Open id={clues.id} evidence={diff.id} /></>}>
             <pre tabIndex={0} aria-label={`Code change in ${diff.service}`} className="bg-inset py-2 font-mono text-[0.8rem] leading-relaxed whitespace-pre-wrap">
               {diff.lines.map((line, i) => <span key={i} className={`block px-3 ${line.startsWith("-") ? "bg-bad/15 text-bad" : line.startsWith("+") ? "bg-good/15 text-good" : ""}`}>{line}</span>)}
             </pre>

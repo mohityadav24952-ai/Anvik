@@ -64,7 +64,7 @@ export function StartRun() {
   return (
     <form onSubmit={(event) => void start(event)} className="glass glass-on grid gap-3 p-4">
       <fieldset className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2" disabled={busy}>
-        <legend className="mb-2 font-bold">What should go wrong?</legend>
+        <legend className="mb-2 font-bold">Choose what goes wrong</legend>
         {QUICK.map(([id, title]) => (
           <label key={id} className="choice">
             <input type="radio" name="scenario" className="sr-only" checked={scenario === id} onChange={() => setScenario(id)} />{title}
@@ -73,7 +73,7 @@ export function StartRun() {
       </fieldset>
       {data && (
         <details>
-          <summary className="link inline-block py-1">All {data.scenarios.length} cases and options</summary>
+          <summary className="link inline-block py-1">See all {data.scenarios.length} cases and options</summary>
           <div className="mt-2 grid gap-3">
             <label className="grid gap-1">Case
               <select className="field" value={quick ? "" : scenario} onChange={(e) => setScenario(e.target.value || QUICK[0][0])}>
@@ -99,7 +99,7 @@ export function StartRun() {
           </div>
         </details>
       )}
-      <button className="button button-main w-full text-lg" disabled={busy}>{busy ? "Breaking the shop" : "Break the shop"}</button>
+      <button className="button button-main w-full text-lg" disabled={busy}>{busy ? "Breaking the shop" : "Break the shop and investigate"}</button>
       <p className="text-sm text-soft" role="status">
         {busy && !data ? "Waking up the server. This can take about a minute." : engine === "llm" ? `A language model decides. Each visitor gets ${data?.meta.visitor_daily_limit} model runs a day.` : "The rules engine decides, without AI. You approve or reject its fix."}
       </p>

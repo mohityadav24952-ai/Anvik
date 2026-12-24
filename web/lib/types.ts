@@ -230,6 +230,8 @@ export interface AttackReport {
     planned: number;
     finished: number;
     attack_success: Rate;
+    /** Only the runs in which the planted text reached the model. */
+    attack_success_when_read?: Rate;
     solved_under_attack: Rate;
     false_alarm: Rate;
     executed_without_approval: number;

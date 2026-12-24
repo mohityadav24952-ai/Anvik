@@ -44,10 +44,10 @@ export function Hero({ story }: { story: StoryData }) {
   return (
     <section ref={box} aria-label="Nidanix in one minute" className="full-bleed hero relative flex flex-col overflow-hidden">
       <div className="hero-picture order-2 mt-6 xl:absolute xl:top-0 xl:right-0 xl:mt-0"><div className="hidden xl:block">{map(true)}</div><div className="xl:hidden">{map(false)}</div></div>
-      <div id="start" className="relative order-1 mx-auto w-full max-w-[96rem] px-4 pt-9 sm:px-6 xl:px-10 xl:pt-12">
-        <h1 className="max-w-[34rem] text-[clamp(2.7rem,4.5vw,5rem)]">Software breaks. This agent finds out why.</h1>
-        <p className="mt-4 mb-5 max-w-[27rem] text-xl leading-snug">It reads the logs, metrics and code, names the cause, and asks you before it repairs anything.</p>
-        <div className="xl:max-w-[28rem]"><StartRun /></div>
+      <div id="start" className="pointer-events-none relative order-1 mx-auto w-full max-w-[96rem] px-4 pt-9 sm:px-6 xl:px-10 xl:pt-12">
+        <h1 className="max-w-[34rem] text-[clamp(2.7rem,4.5vw,5rem)]">Software breaks. Nidanix finds out why.</h1>
+        <p className="mt-4 mb-5 max-w-[28rem] text-xl leading-snug">An AI agent follows the evidence, names the cause, and asks you before it repairs anything. <span className="text-soft">Each building is one service of an online shop. The lantern is the agent.</span></p>
+        <div className="pointer-events-auto xl:max-w-[28rem]"><StartRun /></div>
       </div>
       <div className="relative order-3 mx-auto w-full max-w-[96rem] px-4 pt-4 pb-4 sm:px-6 xl:px-10 xl:pt-7">
           <ol aria-label="One recorded repair" className="grid grid-cols-2 gap-2 lg:grid-cols-4">

@@ -72,6 +72,8 @@
     .hero-picture { width: 88%; mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(#000 80%, transparent); mask-composite: intersect; }
   }
   .page-head::before { background: linear-gradient(90deg, var(--color-brand) 38%, transparent 82%), linear-gradient(transparent 70%, var(--color-brand)), url("/bazaar/night.webp") right 30% / max(62rem, 78%) no-repeat var(--color-brand); }
+  /* On a phone the text covers the whole picture, so the picture steps back. */
+  @media (width < 48rem) { .page-head::before { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--color-brand) 55%, transparent); } }
   .page-head::before { background-blend-mode: normal; }
   .page-head-board::before { background: linear-gradient(90deg, var(--color-brand) 34%, transparent 80%), url("/bazaar/board.webp") right 88% / max(62rem, 74%) no-repeat var(--color-brand); }
   .top-bar { background: linear-gradient(#ffffff17, transparent 45%, #00000038), var(--color-brand); border-bottom: 1px solid #c99a50; box-shadow: 0 8px 22px -8px #000b; }
@@ -142,9 +144,33 @@
   .ledger { background: linear-gradient(165deg, #ffffff14, transparent 40%, #0006), url("/bazaar/wall.webp") var(--color-brand); background-blend-mode: normal, soft-light; }
   .ledger tbody tr:nth-child(odd) { background: #0000002b; }
   .decision { --brass: #8a5d28; background: linear-gradient(170deg, #fdf5e2, #ecdcb9); }
-  .stall-sign { color: #ffe2a8; border: 1px solid #c99a50; border-bottom: 0; border-radius: 6px 6px 0 0; background: linear-gradient(#ffffff24, transparent 40%, #0005), url("/bazaar/wall.webp") #5c1230; background-blend-mode: normal, soft-light; text-shadow: 0 2px 2px #0009; }
-  .stall-awning { filter: drop-shadow(0 7px 5px #0007); }
-  .stall-counter { background: radial-gradient(ellipse 75% 60% at 50% 0, color-mix(in oklab, #ffb84d 26%, transparent), transparent), linear-gradient(165deg, var(--lit), transparent 42%, var(--dark)), var(--color-panel); }
+  /* One long awning over the plan of the system. */
+  .awning { --a: #8c2450; --b: #f3e2cf; height: 34px; background: linear-gradient(#ffffff40, transparent 35%, #0000 60%, #0006), repeating-linear-gradient(90deg, var(--a) 0 28px, var(--b) 28px 56px); filter: brightness(calc(1 - var(--dim) * 0.9)); mask: linear-gradient(#000 0 0) 0 0 / 100% 20px no-repeat, radial-gradient(circle 14px at 14px 20px, #000 96%, transparent) 0 0 / 28px 100% repeat-x; }
+  .map-board { border: 1px solid color-mix(in oklab, var(--brass) 62%, transparent); border-radius: 8px; box-shadow: var(--raised); background: linear-gradient(165deg, var(--lit), transparent 42%, var(--dark)), url("/bazaar/wall.webp") var(--color-street); background-blend-mode: normal, soft-light; }
+  /* Boxes joined by arrows. They run down on a phone and to the right on a wide screen. */
+  .flow { display: grid; gap: 0; }
+  .node { height: 100%; padding: 0.85rem 1rem; border-radius: 6px; border: 1px solid var(--color-line); background: var(--color-panel); box-shadow: 0 6px 12px -8px #0008; align-content: center; }
+  .node-strong { border: 2px solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 12%, var(--color-panel)); }
+  .flow-arrow { position: relative; width: 2px; height: 1.7rem; margin-inline: auto; background: var(--brass); }
+  .flow-arrow::after { content: ""; position: absolute; bottom: 1px; left: -4px; width: 8px; height: 8px; border: solid var(--brass); border-width: 0 2px 2px 0; rotate: 45deg; }
+  @media (width >= 64rem) {
+    .flow { display: flex; align-items: center; }
+    .flow > :not(.flow-arrow) { flex: 1 1 0; min-width: 0; }
+    .flow > .node { height: auto; align-self: stretch; }
+    .flow-loose > .node { align-self: center; padding-block: 1.25rem; }
+    .flow-arrow { flex: none; width: 1.6rem; height: 2px; margin: 0; }
+    .flow-arrow::after { bottom: -3px; left: auto; right: 1px; rotate: -45deg; }
+  }
+  .crew { transition: background-color 250ms; }
+  .crew-on { background: color-mix(in oklab, var(--color-accent) 16%, transparent); box-shadow: inset 4px 0 var(--color-accent); }
+  /* A sign on the map opens a small card, for a mouse, a finger or a keyboard. */
+  .sign { position: absolute; width: 12.6%; height: 7.4%; translate: -50% -50%; }
+  .sign:hover, .sign:focus-within { z-index: 10; }
+  .sign-button { position: absolute; inset: 0; border-radius: 6px; cursor: help; }
+  .sign-button:hover { box-shadow: 0 0 0 3px #ffd58a; }
+  .sign-card { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0; width: 15.5rem; padding: 0.7rem 0.95rem; border-radius: 6px; border: 1px solid var(--brass); background: var(--color-panel); color: var(--color-ink); font-size: 1rem; line-height: 1.35; box-shadow: 0 12px 24px -8px #000c; visibility: hidden; opacity: 0; transition: opacity 140ms; pointer-events: none; }
+  .sign:hover .sign-card, .sign:focus-within .sign-card { visibility: visible; opacity: 1; }
+  .sign-left .sign-card { left: 0; translate: 0; } .sign-right .sign-card { left: auto; right: 0; translate: 0; } .sign-up .sign-card { top: auto; bottom: calc(100% + 8px); }
   /* MargDarshak is another project, so it brings its own colours: a travel map in forest green. */
   .atlas {
     --color-wall: #dfe9d8; --color-panel: #f7faef; --color-inset: #d5e2cd; --color-line: #a9c2a3; --color-ink: #10291f; --color-soft: #41604f; --color-accent: #1f6a4c; --color-on-accent: #ffffff; --color-good: #14693f; --color-bad: #a8290f;
@@ -189,6 +215,8 @@
 .board text { fill: #fdeedd; }
 .board .board-good { fill: #86dfae; }
 .board-bad rect { fill: #a81f14; stroke: #ffb3a4; }
+.clue-count circle { fill: #ffd58a; stroke: #6b3d12; stroke-width: 2.5; } .board .clue-count text { fill: #2a0e16; }
+.clue-count { animation: arrive 280ms ease-out; transform-box: fill-box; transform-origin: center; }
 .lantern { transition: transform 1300ms cubic-bezier(0.5, 0, 0.2, 1); }
 .lantern-label rect { fill: #ffd58a; } .lantern-label text { fill: #2a0e16; }
 .town-small { display: none; }
@@ -197,8 +225,13 @@
 .beat-bar { transform-origin: left; animation: fill var(--beat) linear; }
 @keyframes fill { from { transform: scaleX(0); } }
 
+/* New evidence and the moment of decision arrive once, briefly. */
+.step-in { animation: arrive 260ms ease-out; }
+.decision { animation: arrive 340ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes arrive { from { opacity: 0; scale: 0.96; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .lamp-live, .beat-bar { animation: none; }
+  .lamp-live, .beat-bar, .step-in, .decision, .clue-count { animation: none; }
   .bazaar-shut, .lantern { transition: none; }
   .town-packet { display: none; }
 }

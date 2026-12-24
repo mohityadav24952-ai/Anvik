@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
 import type { Health, MetricWindow, Service } from "@/lib/types";
-import { percent } from "@/lib/text";
+import { SERVICE_JOB, percent } from "@/lib/text";
 
 interface Props {
   window: MetricWindow;
   slo: Health["slo"];
   topology: Record<Service, string[]>;
   focus: Service | null;
+  /** How many pieces of evidence were read about each service. */
+  clues?: Partial<Record<Service, number>>;
   /** Shown next to the lantern. */
   label?: string;
   /** Moves the traffic along the roads. */
@@ -65,7 +67,7 @@ function Picture({ closed }: { closed: (name: Service) => boolean }) {
   );
 }
 
-function Board({ name, at: [x, y], problem, outside = false }: { name: string; at: Point; problem: string; outside?: boolean }) {
+function Board({ name, at: [x, y], problem, outside = false, clues = 0 }: { name: string; at: Point; problem: string; outside?: boolean; clues?: number }) {
   const text = outside ? "outside company" : problem || "open";
   return (
     <g textAnchor="middle" className={`board ${problem ? "board-bad" : ""}`}>
@@ -78,7 +80,24 @@ function Board({ name, at: [x, y], problem, outside = false }: { name: string; a
         <rect x={x - 104} y={y - 34} width={208} height={62} rx={6} />
         <text x={x} y={y + 9} className="wide text-[37px] font-bold">{short(name)}</text>
       </g>
+      {clues > 0 && <g key={clues} className="clue-count"><circle cx={x + 92} cy={y - 30} r={19} /><text x={x + 92} y={y - 21} className="text-[25px] font-bold">{clues}</text></g>}
     </g>
+  );
+}
+
+/** A real button over each painted sign. Pointing at it or focusing it explains what this shop is. */
+function Sign({ name, at: [x, y], problem, calls, outside = false }: { name: string; at: Point; problem: string; calls: string[]; outside?: boolean }) {
+  const side = x < 760 ? "sign-left" : x > 1250 ? "sign-right" : "";
+  return (
+    <div className={`sign ${side} ${y > 500 ? "sign-up" : ""}`} style={{ left: share(x, WIDTH), top: share(y, HEIGHT) }}>
+      <button type="button" aria-label={`About ${short(name)}`} aria-describedby={`about-${short(name)}`} className="sign-button" />
+      <div id={`about-${short(name)}`} role="tooltip" className="sign-card">
+        <strong className="wide block text-lg leading-tight">{short(name)}</strong>
+        <span className="mt-1 block">{SERVICE_JOB[short(name)]}</span>
+        {!outside && <span className={`mt-1 block font-semibold ${problem ? "text-bad" : "text-good"}`}>{problem ? problem.replace(/^(\d+%) failed$/, "$1 of its requests fail") : "Working normally"}</span>}
+        {calls.length > 0 && <span className="mt-1 block text-soft">Needs {calls.map(short).join(" and ").replace(/ and (?=.* and )/g, ", ")}.</span>}
+      </div>
+    </div>
   );
 }
 
@@ -98,7 +117,7 @@ function Lantern({ at: [x, y], label }: { at: Point; label: string }) {
 }
 
 /** The shop as a bazaar: every service is a building, every call is a road. The lantern is the agent. */
-export function ServiceMap({ window, slo, topology, focus, label = "checking", live = false, wide = false }: Props) {
+export function ServiceMap({ window, slo, topology, focus, clues = {}, label = "checking", live = false, wide = false }: Props) {
   const names = Object.keys(topology) as Service[];
   const problems: Record<string, string> = Object.fromEntries(names.map((name) => [name, trouble(window, slo, name)]));
   const roads = names.flatMap((from) => topology[from].filter((to) => `${from}>${to}` in ROADS).map((to) => ({ key: `${from}>${to}`, path: ROADS[`${from}>${to}`]!, bad: Boolean(problems[to]) })));
@@ -123,9 +142,11 @@ export function ServiceMap({ window, slo, topology, focus, label = "checking", l
               </circle>
             )))}
             {outside.map((name) => <Board key={name} name={name} at={OUTSIDE[name]!} problem="" outside />)}
-            {names.map((name) => <Board key={name} name={name} at={PLAN[name].board} problem={problems[name] ?? ""} />)}
+            {names.map((name) => <Board key={name} name={name} at={PLAN[name].board} problem={problems[name] ?? ""} clues={clues[name]} />)}
             <Lantern at={focus ? PLAN[focus].lantern : REST} label={focus ? label : ""} />
           </svg>
+          {outside.map((name) => <Sign key={name} name={name} at={OUTSIDE[name]!} problem="" calls={[]} outside />)}
+          {names.map((name) => <Sign key={name} name={name} at={PLAN[name].board} problem={problems[name] ?? ""} calls={topology[name]} />)}
         </div>
       </div>
       {/* On a narrow screen the boards show only names, so the exact states stand below. */}

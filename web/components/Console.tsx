@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { Incident, RunEvent } from "@/lib/types";
 import { CATEGORY, ENGINE, OUTCOME, STRATEGY, percent } from "@/lib/text";
 import { buildView, now, type View } from "@/lib/view";
+import { buildCrew } from "@/lib/crew";
+import { Crew } from "./Crew";
 import { DecisionPanel, type Decide } from "./Decision";
 import type { LoadEvidence } from "./Evidence";
 import { HealthStrip } from "./HealthStrip";
@@ -91,11 +93,16 @@ export function Console({ incident, events, load, onDecide, controls, heading: H
         <div className="contents lg:grid lg:gap-3">
           {latest && view.slo && view.topology && (
             <section aria-label="Services" className="map-table order-2 overflow-hidden">
-              <ServiceMap window={latest} slo={view.slo} topology={view.topology} focus={view.focus} label={view.focusLabel} live={!finished} />
-              <div className="px-4 pb-1"><ServiceNumbers window={latest} /></div>
+              <ServiceMap window={latest} slo={view.slo} topology={view.topology} focus={view.focus} clues={view.clues} label={view.focusLabel} live={!finished} />
+              <div className="px-4 pt-2 pb-1"><p className="text-sm text-soft">The lantern is the agent. A number on a sign counts the evidence it read there.</p><ServiceNumbers window={latest} /></div>
             </section>
           )}
           {view.slo && <div className="order-3"><HealthStrip windows={view.windows} slo={view.slo} markers={view.markers} /></div>}
+          <section aria-labelledby="did" className="panel order-5 flex max-h-[36rem] flex-col overflow-hidden">
+            <h2 id="did" className="border-b border-line px-4 py-3 text-xl">What the agent did</h2>
+            {view.alert && <p className="border-b border-line bg-inset px-4 py-3 text-base leading-snug"><span className="font-bold text-bad">Alert.</span> {view.alert}</p>}
+            <Timeline events={events} load={load} />
+          </section>
         </div>
         <div className="contents lg:grid lg:gap-3">
           <div className="order-1 grid gap-3">
@@ -109,12 +116,8 @@ export function Console({ incident, events, load, onDecide, controls, heading: H
               </section>
             )}
           </div>
-          <section aria-labelledby="did" className="panel order-4 flex max-h-[36rem] flex-col overflow-hidden">
-            <h2 id="did" className="border-b border-line px-4 py-3 text-xl">What the agent did</h2>
-            {view.alert && <p className="border-b border-line bg-inset px-4 py-3 text-base leading-snug"><span className="font-bold text-bad">Alert.</span> {view.alert}</p>}
-            <Timeline events={events} load={load} />
-          </section>
-          <div className="order-5"><Facts items={facts} /></div>
+          <div className="order-4"><Crew members={buildCrew(events, incident.strategy)} /></div>
+          <div className="order-6"><Facts items={facts} /></div>
         </div>
       </div>
     </article>

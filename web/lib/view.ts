@@ -20,6 +20,8 @@ export interface View {
   approval: Approval | null;
   decided: string | null;
   focus: Service | null;
+  /** How many pieces of evidence the agent read about each service. */
+  clues: Partial<Record<Service, number>>;
   /** Why that service is in focus. */
   focusLabel: "checking" | "cause";
   recovery: { before: Health; after: Health; healthy: boolean } | null;
@@ -30,7 +32,7 @@ export interface View {
 export function buildView(events: RunEvent[]): View {
   const view: View = {
     stage: "waiting", alert: "", windows: [], slo: null, topology: null, markers: [], diagnosis: null,
-    approval: null, decided: null, focus: null, focusLabel: "checking", recovery: null, result: null,
+    approval: null, decided: null, focus: null, clues: {}, focusLabel: "checking", recovery: null, result: null,
   };
   for (const event of events) {
     switch (event.kind) {
@@ -44,6 +46,7 @@ export function buildView(events: RunEvent[]): View {
       case "evidence": {
         const service = event.payload.arguments.service;
         view.focus = typeof service === "string" ? (service as Service) : null;
+        if (view.focus) view.clues[view.focus] = (view.clues[view.focus] ?? 0) + 1;
         view.focusLabel = "checking";
         break;
       }

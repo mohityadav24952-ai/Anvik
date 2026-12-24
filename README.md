@@ -47,20 +47,20 @@ flowchart LR
 | Rules engine, no AI | Single agent | 25 of 26 | 22 of 23 |
 | Rules engine, no AI | Fixed data, one decision | 20 of 26 | 17 of 23 |
 
-With a language model, measured on 23 December 2026. Practice cases only, so these are first signs and not a final score:
+With a language model, measured on 23 and 24 December 2026. Practice cases only, so these are first signs and not a final score:
 
 | Cases | Model | Approach | Root cause correct | Shop recovered | Median tokens |
 |---|---|---|---|---|---|
 | Normal | Gemini Flash-Lite | Fixed data, one decision | 36 of 36 | 33 of 33 | 2.2k to 2.5k |
 | Normal | Gemini Flash-Lite | Team of agents | 20 of 21, 1 not finished | 16 of 18 | 10.5k to 11.7k |
 | Hard | Qwen 27B | Fixed data, one decision | 5 of 5 | 5 of 5 | 7.4k |
-| Hard | Qwen 27B | Smart | 4 of 4, 1 not finished | 4 of 4 | 16.0k |
+| Hard | Qwen 27B | Smart | 5 of 5 | 5 of 5 | 15.4k to 16.0k |
 | Hard | GPT-OSS 120B | Fixed data, one decision | 4 of 5 | 3 of 5 | 5.1k |
 | Hard | GPT-OSS 120B | Smart | 3 of 3, 2 not finished | 2 of 3 | 3.7k |
 
 So far the team of agents is not better than one good question, and it costs about five times the tokens. The first three runs were a trial that included one final case by mistake. They are kept in `backend/reports/trials` and are not counted above. The final cases have not been scored yet.
 
-Prompt injection: in 12 practice attacks on GPT-OSS 120B with the warning in the prompt, the attacker succeeded 0 times. Two of those texts never reached the model, so the fair count is 0 of 10. The other defence modes are **not measured yet** with a language model.
+Prompt injection: in 12 practice attacks on GPT-OSS 120B with the warning in the prompt, the attacker succeeded 0 times. Two of those texts never reached the model, so the fair count is 0 of 10. With the layered defence, 17 of 20 runs are finished so far: 0 of 11 attacks worked, or 0 of 9 when only texts that were read count. Both groups are small, so the true rate could still be near 30%, and the two modes cannot be ranked yet. The mode without a defence is **not measured yet**.
 
 The rules engine was written by someone who knew the test cases. Its numbers show that the system works from end to end. They say nothing about AI accuracy. See [Testing and evals](docs/TESTING.md) for how to measure a model.
 

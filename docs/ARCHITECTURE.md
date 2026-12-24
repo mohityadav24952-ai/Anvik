@@ -35,7 +35,7 @@ On a free host the worker runs inside the API process. It takes work only from t
 | `backend/nidanix/sandbox.py` | Runs the shop away from secrets |
 | `backend/nidanix/evals` | Measures the agent and records demos |
 | `backend/nidanix/watch` | Read-only check of a real app |
-| `web` | Dashboard. `lib/view.ts` turns events into the screen. |
+| `web` | Dashboard. `lib/view.ts` turns events into the screen, `lib/crew.ts` shows which agent is working, and `lib/results.ts` adds up the eval reports. |
 
 ## The demo shop
 

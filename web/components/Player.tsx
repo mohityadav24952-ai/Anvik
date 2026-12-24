@@ -14,6 +14,12 @@ export function Player({ replay, heading, start = 1 }: { replay: Replay; heading
   const [speed, setSpeed] = useState(1);
   const running = playing && position < total;
 
+  // A link such as /replay/bug-coupon#E3 opens the moment when that evidence was found.
+  useEffect(() => {
+    const at = replay.events.findIndex((e) => e.kind === "evidence" && e.payload.id === location.hash.slice(1));
+    if (at > 0) setPosition(at + 1);
+  }, [replay]);
+
   useEffect(() => {
     if (!running) return;
     const current = replay.events[position - 1];

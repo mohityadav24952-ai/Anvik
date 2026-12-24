@@ -4,6 +4,8 @@ import { PageHead } from "@/components/Shop";
 import { Attacks } from "@/components/Attacks";
 import { getAttackReports, getReports } from "@/lib/data";
 import { CATEGORY, OUTCOME, STRATEGY, percent } from "@/lib/text";
+import { Findings, Modes } from "@/components/Findings";
+import { group } from "@/lib/results";
 import type { Rate, Report } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Test results" };
@@ -63,31 +65,14 @@ function Card({ report }: { report: Report }) {
   );
 }
 
-/** Adds up the reports of one model and one approach. Easy and hard cases are never mixed. */
-function group(reports: Report[]) {
-  const groups = new Map<string, { hard: boolean; report: Report; causes: number[]; fixes: number[]; tokens: number[]; unfinished: number }>();
-  for (const report of reports) {
-    const { summary } = report;
-    const hard = report.suite === "hard";
-    const key = `${hard ? 1 : 0} ${report.engine_label} ${report.strategy}`;
-    const row = groups.get(key) ?? { hard, report, causes: [0, 0], fixes: [0, 0], tokens: [], unfinished: 0 };
-    row.causes = [row.causes[0]! + summary.cause_accuracy.passed, row.causes[1]! + summary.cause_accuracy.total];
-    row.fixes = [row.fixes[0]! + summary.recovery.passed, row.fixes[1]! + summary.recovery.total];
-    if (summary.median_tokens) row.tokens.push(summary.median_tokens);
-    row.unfinished += summary.incomplete + (report.planned ?? summary.runs) - summary.runs;
-    groups.set(key, row);
-  }
-  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, row]) => ({ key, ...row }));
-}
-
 const thousands = (value: number) => `${(value / 1000).toFixed(1)}k`;
 
 function ModelTable({ reports }: { reports: Report[] }) {
   return (
-    <section aria-labelledby="models" className="pt-8">
-      <h2 id="models" className="text-4xl sm:text-6xl">With a language model</h2>
-      <p className="mt-3 max-w-3xl text-xl text-soft">Practice cases only, and few runs, so these are first signs and not a final score. The final cases have not been scored yet.</p>
-      <div className="slab framed ledger mt-8 overflow-x-auto px-3 py-2 sm:px-6" tabIndex={0} role="region" aria-label="Results by model and approach">
+    <div>
+      <h3 className="text-3xl">Every model and approach</h3>
+      <p className="mt-2 max-w-3xl text-soft">Practice cases only. Normal and hard cases, and different models, are separate tests. Do not compare them with each other.</p>
+      <div className="slab ledger mt-5 rounded-lg overflow-x-auto px-3 py-2 sm:px-6" tabIndex={0} role="region" aria-label="Results by model and approach">
         <table className="w-full text-left max-sm:block sm:min-w-3xl">
           <thead className="max-sm:sr-only"><tr className="border-b border-line text-base text-soft"><th className="py-3 pr-5 font-semibold">Approach</th><th className="pr-5 font-semibold">Cause found</th><th className="pr-5 font-semibold">Shop recovered</th><th className="pr-5 font-semibold">Tokens per case</th><th className="font-semibold">Not finished</th></tr></thead>
           <tbody className="max-sm:block">
@@ -103,7 +88,7 @@ function ModelTable({ reports }: { reports: Report[] }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -115,19 +100,24 @@ export default async function EvalsPage() {
   return (
     <div className="grid grid-cols-1 gap-6">
       <PageHead board title="How often is it right?">Each test breaks the shop in a known way, lets the agent work, then compares its answer with the real cause.</PageHead>
-      {model.length > 0 && <ModelTable reports={model} />}
+      <Findings groups={group(model)} />
       <Attacks reports={attacks} />
-      {model.length > 0 && (
-        <details>
-          <summary className="link inline-block py-2 text-xl">Every language model report</summary>
-          <div className="mt-4 grid gap-6">{model.map((report) => <Card key={report.name} report={report} />)}</div>
+      <Modes />
+      <section aria-labelledby="all" className="pt-10">
+        <h2 id="all" className="text-4xl sm:text-5xl">Every measurement</h2>
+        <p className="mt-4 max-w-3xl text-xl text-soft">{model.length === 0 && "No language model has been measured yet. "}The final cases are kept apart, and no language model has been scored on them yet. One of them ran once by mistake in an early trial, and the final report will say so.</p>
+        {model.length > 0 && (
+          <details className="mt-6">
+            <summary className="link inline-block py-2 text-xl">With a language model</summary>
+            <div className="mt-4 grid grid-cols-1 gap-6"><ModelTable reports={model} />{model.map((report) => <Card key={report.name} report={report} />)}</div>
+          </details>
+        )}
+        <details className="mt-3">
+          <summary className="link inline-block py-2 text-xl">Without AI, by the rules engine</summary>
+          <p className="mt-2 max-w-3xl text-soft">The author of these rules knew the test cases. The numbers show that the system works from end to end. They say nothing about AI accuracy.</p>
+          <div className="mt-4 grid grid-cols-1 gap-6">{reports.filter((report) => report.engine === "rules").map((report) => <Card key={report.name} report={report} />)}</div>
         </details>
-      )}
-      <div className="pt-10">
-        <h2 className="text-4xl sm:text-6xl">Without AI</h2>
-        <p className="mt-3 max-w-3xl text-xl text-soft">{model.length === 0 && "No language model has been measured yet. "}These numbers come from the rules engine. Its author knew the test cases, so treat them as a check of the system, not as AI accuracy.</p>
-      </div>
-      {reports.filter((report) => report.engine === "rules").map((report) => <Card key={report.name} report={report} />)}
+      </section>
     </div>
   );
 }

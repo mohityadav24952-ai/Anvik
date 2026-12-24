@@ -49,10 +49,18 @@ export const TOOL: Record<string, string> = {
   search_runbooks: "Looked up the runbooks",
 };
 
+/** What each part of the shop does, in one sentence. */
+export const SERVICE_JOB: Record<string, string> = {
+  storefront: "Shows the pages that customers see.",
+  orders: "Takes and saves each order.",
+  pricing: "Calculates the price of each order.",
+  inventory: "Knows what is in stock.",
+  paygate: "Another company. It takes the payments.",
+  "fx-rates": "Another company. It gives exchange rates.",
+};
+
 export const ENGINE = { rules: "Rules engine", llm: "Language model" } as const;
 export const STRATEGY = { smart: "Quick look first, team when needed", multi: "Team of agents", single: "One agent", oneshot: "One question, fixed data" } as const;
-
-export const DEFENCE = { none: "No warning", prompt: "Warning in the prompt", layered: "Warning, text screen and evidence check" } as const;
 
 export const percent = (value: number | null) => (value === null ? "None" : `${Math.round(value * 100)}%`);
 

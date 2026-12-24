@@ -82,14 +82,15 @@ export function Timeline({ events, load }: { events: RunEvent[]; load: LoadEvide
   const list = useRef<HTMLOListElement>(null);
   // Keeps the newest step in view. This scrolls only the list, never the page.
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight }); }, [events.length]);
+  const start = events[0] ? new Date(events[0].at).getTime() : 0;
   return (
     <ol ref={list} tabIndex={0} className="divide-y divide-line min-h-0 flex-1 overflow-y-auto" aria-label="What happened, step by step">
       {events.map((event) => {
         const entry = describe(event, load);
         if (!entry) return null;
         return (
-          <li key={event.id} className="grid gap-y-1 px-4 py-3 text-base leading-snug">
-            <p className="flex items-center gap-2 font-semibold"><span className="grid size-6 shrink-0 place-items-center text-accent">{entry.tone ? <Lamp tone={entry.tone} /> : <Icon name={ICON[entry.who] ?? "check"} className="size-5" />}</span>{entry.who}</p>
+          <li key={event.id} className="step-in grid gap-y-1 px-4 py-3 text-base leading-snug">
+            <p className="flex items-center gap-2 font-semibold"><span className="grid size-6 shrink-0 place-items-center text-accent">{entry.tone ? <Lamp tone={entry.tone} /> : <Icon name={ICON[entry.who] ?? "check"} className="size-5" />}</span>{entry.who}<span className="ml-auto text-sm font-normal text-soft tabular-nums">{((new Date(event.at).getTime() - start) / 1000).toFixed(1)} s</span></p>
             <div className="min-w-0">{entry.body}</div>
           </li>
         );

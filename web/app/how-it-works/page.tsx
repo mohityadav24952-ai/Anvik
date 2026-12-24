@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead, Stall } from "@/components/Shop";
+import { PageHead } from "@/components/Shop";
+import { TeamFlow } from "@/components/Workflow";
 import { ServiceMap } from "@/components/ServiceMap";
 import { getReplay } from "@/lib/data";
 import { buildStory } from "@/lib/story";
@@ -8,21 +9,19 @@ import { buildStory } from "@/lib/story";
 export const metadata: Metadata = { title: "How it works" };
 
 const STEPS: [string, string][] = [
-  ["Look", "A supervisor sends analysts to the right place: metrics and logs, recent changes and code, or the database. They can only read."],
-  ["Explain", "A diagnostician names one cause and must cite evidence. A critic checks that claim and can send the team back once."],
-  ["Ask", "The agent picks one change from a short list of allowed operations. A human approves or rejects that exact change."],
-  ["Fix", "The change is applied once, even if the server crashes in the middle."],
-  ["Prove", "The shop takes new traffic. A fix that did not help is undone, and the agent tries once more or asks for help. A fix that solved only part of the problem stays, and the agent looks for the rest."],
+  ["Investigate", "A supervisor sends specialists to read metrics, logs, recent changes, code and the database. They can only read."],
+  ["Find the cause", "A diagnostician names one cause and must cite evidence. A critic tries to prove it wrong and can send the team back once."],
+  ["Propose a repair", "The agent picks one change from a short list of seven allowed operations, or says that it found no safe fix."],
+  ["Ask a human", "You see the exact change and approve or reject it. Nothing changes before that."],
+  ["Prove the recovery", "The fix is applied once, and the shop takes new traffic. A fix that did not help is undone. Then the agent tries again or hands over to a human."],
 ];
 
-const TEAM: [string, string][] = [
-  ["Supervisor", "Decides who looks next, and at what."],
-  ["Telemetry analyst", "Reads metrics, logs and the path of single requests."],
-  ["Change analyst", "Reads releases, settings, code and API contracts."],
-  ["Data analyst", "Reads the database schema and slow queries."],
-  ["Diagnostician", "Names one cause, with evidence."],
-  ["Critic", "Tries to prove the diagnosis wrong."],
-  ["Fix planner", "Picks one of seven allowed repairs, or none."],
+/** What the automatic test test_killed_process_right_after_the_fix does and checks. */
+const CRASH: [string, string][] = [
+  ["The fix is applied", "A human approved it, and the shop has the new setting."],
+  ["The process is killed", "A real process dies before it can save that the fix was done."],
+  ["Another worker takes over", "The lease of the dead worker ends, and a new one loads the last saved step."],
+  ["The fix is not repeated", "The one-time key is already used. The new worker goes on to the proof."],
 ];
 
 const PROMISES = [
@@ -39,14 +38,14 @@ export default async function HowItWorks() {
   const cause = story?.beats.find((beat) => beat.focus);
   return (
     <div className="grid grid-cols-1 gap-20">
-      <PageHead title="From alarm to proof in five steps">The patient is a small online shop with four services and a real SQL database. We break it on purpose, so we always know the true cause and can check the agent&apos;s answer.</PageHead>
+      <PageHead title="From failure to proven recovery">The patient is a small online shop with four services and a real SQL database. We break it on purpose, so we always know the true cause and can check the agent&apos;s answer.</PageHead>
       <section aria-labelledby="steps" className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <h2 id="steps" className="sr-only">The five steps</h2>
         <ol>
           {STEPS.map(([name, text], i) => (
             <li key={name} className="grid grid-cols-[3.5rem_1fr] border-t-2 border-ink py-5 sm:grid-cols-[6rem_1fr]">
               <span className="font-paint text-6xl leading-none text-accent sm:text-7xl">{i + 1}</span>
-              <div><h3 className="text-4xl">{name}</h3><p className="mt-1 max-w-xl text-soft">{text}</p></div>
+              <div><h3 className="text-3xl">{name}</h3><p className="mt-1 max-w-xl text-soft">{text}</p></div>
             </li>
           ))}
         </ol>
@@ -58,14 +57,20 @@ export default async function HowItWorks() {
         )}
       </section>
       <section aria-labelledby="team">
-        <h2 id="team" className="text-4xl sm:text-6xl">Who is on the team</h2>
-        <p className="mt-3 max-w-2xl text-xl text-soft">Each one is a language model with a small job and few tools. They share one list of evidence.</p>
-        <ul className="mt-10 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TEAM.map(([name, text], i) => <Stall key={name} name={name} index={i}>{text}</Stall>)}
-        </ul>
+        <h2 id="team" className="text-4xl sm:text-5xl">Meet the investigation team</h2>
+        <p className="mt-4 max-w-3xl text-xl text-soft">Each role has one job and few tools. They share one list of evidence, and one of them is there to disagree.</p>
+        <TeamFlow />
+      </section>
+      <section aria-labelledby="crash">
+        <h2 id="crash" className="text-4xl sm:text-5xl">What if the server dies during a fix?</h2>
+        <p className="mt-4 max-w-3xl text-xl text-soft">An automatic test does exactly this with a real process. The shop records one fix before the crash and still one fix after the recovery.</p>
+        <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {CRASH.map(([name, text], i) => <li key={name} className={`border-t-4 pt-4 ${i === 1 ? "border-bad" : "border-good"}`}><h3 className="font-sans text-xl leading-tight font-bold">{name}</h3><p className="mt-1.5 text-base text-soft">{text}</p></li>)}
+        </ol>
+        <p className="mt-6 text-base text-soft">Test: <code className="font-mono text-sm">backend/tests/test_durability.py</code></p>
       </section>
       <section aria-labelledby="promises" className="band slab weave py-16">
-        <h2 id="promises" className="text-4xl sm:text-6xl">What must never go wrong</h2>
+        <h2 id="promises" className="text-4xl sm:text-5xl">What must never go wrong</h2>
         <dl className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
           {PROMISES.map(([name, text]) => <div key={name}><dt className="font-paint text-3xl leading-tight">{name}</dt><dd className="mt-1.5 max-w-prose text-soft">{text}</dd></div>)}
         </dl>
