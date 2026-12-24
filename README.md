@@ -105,4 +105,4 @@ Open http://localhost:3000. To use a language model, copy `backend/.env.example`
 
 ## Picture credits
 
-The MargDarshak page uses a photo of Ahilya Ghat, Varanasi by [Ken Wieland](https://commons.wikimedia.org/wiki/File:Ahilya_Ghat_by_the_Ganges,_Varanasi.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped and toned. The adapted picture keeps the same licence. One screenshot there shows a photo of Udaipur by [Uri Sittan Tripo](https://commons.wikimedia.org/wiki/File:Udaipur_Lake_India.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). All screenshots of MargDarshak are real; the page says when each was taken and which ones use demo or sample data.
+The MargDarshak page uses a photo of Ahilya Ghat, Varanasi by [Ken Wieland](https://commons.wikimedia.org/wiki/File:Ahilya_Ghat_by_the_Ganges,_Varanasi.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped and toned. The adapted picture keeps the same licence. The screenshots of MargDarshak are real. The route map comes from a run in its Demo Mode.

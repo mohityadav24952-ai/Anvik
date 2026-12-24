@@ -23,23 +23,24 @@ export function RealApp() {
   if (!status.connected) return <p className="sheet p-6">No real app is connected to this server.</p>;
   const well = status.pages.length > 0 && status.pages.every((page) => page.status === 200);
   return (
-    <div className="grid gap-10">
-      <section aria-labelledby="now" className="sheet p-6 sm:p-8">
-        <h2 id="now" className="text-4xl">{status.app} {status.pages.length === 0 ? "has no health page set" : well ? "is answering" : "has a problem"}</h2>
-        <ul className="mt-5 grid gap-2">
+    <div>
+      <section aria-labelledby="now" className="sheet flex flex-wrap items-center gap-x-10 gap-y-4 px-6 py-5">
+        <h3 id="now" className="mr-auto text-3xl">{status.app} {status.pages.length === 0 ? "has no health page set" : well ? "is answering" : "has a problem"}</h3>
+        <ul className="grid gap-1">
           {status.pages.map((page) => (
-            <li key={page.path} className="flex flex-wrap items-center justify-between gap-x-6 border-t border-line pt-3 text-lg">
+            <li key={page.path} className="flex flex-wrap gap-x-4">
               <code className="break-all">{page.path}</code>
               <span className={page.status === 200 ? "text-good" : "text-bad"}>{page.status === null ? "No answer" : `Answered ${page.status} in ${page.ms} ms`}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-soft">
-          {status.deploy && <>Last deploy: commit <code>{status.deploy.sha}</code> on {time(status.deploy.at)}. </>}
-          Checked {time(status.checked_at)}.
+        <p className="text-base text-soft">
+          {status.deploy && <>Last deploy: <code>{status.deploy.sha}</code>, {time(status.deploy.at)}<br /></>}
+          Checked {time(status.checked_at)}
         </p>
       </section>
-      <FullCheck />
+      <p className="mt-4 text-soft">Health pages and public commits work today. The log reader is built, but it has not read a real log yet.</p>
+      <details className="mt-3"><summary className="link inline-block py-1 font-semibold">Full check, for the owner</summary><FullCheck /></details>
     </div>
   );
 }
@@ -64,9 +65,8 @@ function FullCheck() {
   }
 
   return (
-    <section aria-labelledby="full" className="sheet p-6 sm:p-8">
-      <h2 id="full" className="text-4xl">Full check, for the owner</h2>
-      <p className="mt-3 max-w-2xl text-soft">This reads the log of the last 24 hours and names a likely cause. A log can contain private text, so it needs the operator token of this server. The token is not saved in the browser.</p>
+    <section aria-label="Full check, for the owner" className="sheet mt-3 p-6">
+      <p className="max-w-2xl text-soft">This reads the log of the last 24 hours and names a likely cause. A log can contain private text, so it needs the operator token of this server. The token is not saved in the browser.</p>
       <form onSubmit={submit} className="mt-5 flex flex-wrap items-end gap-3">
         <label className="grid gap-1 font-semibold">Operator token
           <input type="password" autoComplete="off" required value={token} onChange={(e) => setToken(e.target.value)} className="min-h-12 w-72 max-w-full rounded-lg border-2 border-line bg-wall px-3 font-normal" />
