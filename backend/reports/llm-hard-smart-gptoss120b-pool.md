@@ -1,6 +1,6 @@
 # Eval report: llm-hard-smart-gptoss120b-pool
 
-Engine: **language model**. Strategy: smart. Cases: hard, split dev. Compaction: True. RAG: True. Date: 2026-12-24 07:02 UTC.
+Engine: **openai/gpt-oss-120b**. Strategy: smart. Cases: hard, split dev. Compaction: True. RAG: True. Date: 2026-12-24 08:34 UTC.
 
 | Metric | Result |
 |---|---|
@@ -19,4 +19,4 @@ Engine: **language model**. Strategy: smart. Cases: hard, split dev. Compaction:
 
 | Scenario | Expected | Answered | Outcome | Correct |
 |---|---|---|---|---|
-| hard-pool | orders / pool_exhaustion | - / - | failed | no |
+| hard-pool | orders / pool_exhaustion | orders / pool_exhaustion | failed | yes |

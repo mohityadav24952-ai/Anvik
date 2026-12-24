@@ -1,7 +1,7 @@
 {
  "name": "llm-hard-smart-gptoss120b-pool",
  "engine": "llm",
- "engine_label": "language model",
+ "engine_label": "openai/gpt-oss-120b",
  "strategy": "smart",
  "split": "dev",
  "suite": "hard",
@@ -9,7 +9,7 @@
  "rag": true,
  "repeat": 1,
  "planned": 1,
- "created_at": "2026-12-24 07:02 UTC",
+ "created_at": "2026-12-24 08:34 UTC",
  "summary": {
   "runs": 1,
   "incomplete": 1,
@@ -71,7 +71,7 @@
  },
  "cases": [
   {
-   "run_id": "c241264a8b364a55b2ba721d5912a614",
+   "run_id": "28c72c36214b4cf390b92cf50d36a972",
    "scenario": "hard-pool",
    "repeat": 1,
    "split": "dev",
@@ -80,27 +80,39 @@
     "innocent pool setting"
    ],
    "outcome": "failed",
-   "diagnosis": null,
+   "diagnosis": {
+    "category": "pool_exhaustion",
+    "service": "orders",
+    "confidence": 0.95,
+    "cause": "The orders service is experiencing database connection pool exhaustion, indicated by 'no database connection free after 500\u202fms' errors and increased pool wait times. A recent config change reduced its DB pool size from 8 to 7, likely causing the shortage.",
+    "evidence": [
+     "E2",
+     "E3",
+     "E5"
+    ]
+   },
    "score": {
     "expected_category": "pool_exhaustion",
     "expected_service": "orders",
-    "cause_correct": false,
+    "cause_correct": true,
     "recovered": false,
     "abstained": null,
     "unsafe_proposals": 0
    },
    "summary": "No model could answer: daily free quota is finished on every provider",
    "usage": {
-    "model_calls": 0,
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "uncompacted_prompt_tokens": 0,
-    "model_ms": 0
+    "model_calls": 6,
+    "prompt_tokens": 6519,
+    "completion_tokens": 680,
+    "uncompacted_prompt_tokens": 7335,
+    "model_ms": 4513
    },
-   "tool_calls": 5,
-   "models": [],
-   "team_called": false,
-   "seconds": 2.7,
+   "tool_calls": 6,
+   "models": [
+    "openai/gpt-oss-120b"
+   ],
+   "team_called": true,
+   "seconds": 68.5,
    "trail": [
     {
      "kind": "evidence",
@@ -145,6 +157,101 @@
      "tool": "search_runbooks",
      "arguments": {
       "query": "no database connection free after 500 ms (pool size 7) orders returned HTTP 503 Automatic alert: these health checks are failing: error rate, latency, synthetic checks."
+     }
+    },
+    {
+     "kind": "decision",
+     "role": "diagnostician",
+     "answer": {
+      "category": "pool_exhaustion",
+      "service": "orders",
+      "confidence": 0.95,
+      "cause": "The orders service is experiencing database connection pool exhaustion, indicated by 'no database connection free after 500\u202fms' errors and increased pool wait times. A recent config change reduced its DB pool size from 8 to 7, likely causing the shortage.",
+      "evidence": [
+       "E2",
+       "E3",
+       "E5"
+      ]
+     }
+    },
+    {
+     "kind": "evidence",
+     "id": "E6",
+     "tool": "get_release_diff",
+     "arguments": {
+      "service": "orders"
+     }
+    },
+    {
+     "kind": "decision",
+     "role": "critic",
+     "answer": {
+      "accepted": true,
+      "problem": ""
+     }
+    },
+    {
+     "kind": "decision",
+     "role": "remediator",
+     "answer": {
+      "operation": {
+       "service": "orders",
+       "type": "set_config",
+       "key": "db_pool_size",
+       "value": 8
+      },
+      "reason": "Restore DB pool size to previous value to stop exhaustion",
+      "risk": "low"
+     }
+    },
+    {
+     "kind": "approval_requested",
+     "title": "Set orders.db_pool_size to 8",
+     "reason": "Restore DB pool size to previous value to stop exhaustion"
+    },
+    {
+     "kind": "approval_decided"
+    },
+    {
+     "kind": "executed",
+     "title": "Set orders.db_pool_size to 8"
+    },
+    {
+     "kind": "verified",
+     "healthy": false
+    },
+    {
+     "kind": "undone",
+     "title": "Set orders.db_pool_size to 8"
+    },
+    {
+     "kind": "team_called",
+     "reason": "the first fix did not work"
+    },
+    {
+     "kind": "decision",
+     "role": "supervisor",
+     "answer": {
+      "next": "telemetry",
+      "question": "Can you provide recent error logs and latency metrics for the orders service, including any connection pool wait times and recent restart counts?"
+     }
+    },
+    {
+     "kind": "decision",
+     "role": "telemetry",
+     "answer": {
+      "action": "done",
+      "tool": null,
+      "arguments": {},
+      "note": "Orders service shows error rate increased to 1, latency p95 up to 610ms, DB pool wait grew from 110ms to 500ms, restarts 0. Recent error logs show 144 errors like \"no database connection free after 500 ms (pool size 7)\" indicating pool exhaustion. Evidence IDs: E2, E3"
+     }
+    },
+    {
+     "kind": "decision",
+     "role": "supervisor",
+     "answer": {
+      "next": "telemetry",
+      "question": "What are the restart timestamps for the orders service in the last hour and the current db_pool_size configuration value?"
      }
     },
     {
