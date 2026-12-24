@@ -198,41 +198,14 @@
   .sign-card { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0; width: 15.5rem; padding: 0.7rem 0.95rem; border-radius: 6px; border: 1px solid var(--brass); background: var(--color-panel); color: var(--color-ink); font-size: 1rem; line-height: 1.35; box-shadow: 0 12px 24px -8px #000c; visibility: hidden; opacity: 0; transition: opacity 140ms; pointer-events: none; }
   .sign:hover .sign-card, .sign:focus-within .sign-card { visibility: visible; opacity: 1; }
   .sign-left .sign-card { left: 0; translate: 0; } .sign-right .sign-card { left: auto; right: 0; translate: 0; } .sign-up .sign-card { top: auto; bottom: calc(100% + 8px); }
-  /* MargDarshak is another project, so it brings its own look: an Indian travel journal in ivory, sand and brass. Forest green is only an accent. */
-  .journal {
-    --color-wall: #f8f2e5; --color-panel: #fffbf2; --color-inset: #ece0c8; --color-line: #d8c8a6; --color-ink: #26241d; --color-soft: #625c4c; --color-accent: #1f4d3a; --color-on-accent: #fffaf0; --color-good: #1c6b45; --color-bad: #a8290f;
-    --brass: #a9843f; --sage: #dfe1cd; --font-paint: var(--font-fraunces);
-    background: radial-gradient(60rem 40rem at 100% 0, var(--sage), transparent 70%), linear-gradient(var(--color-wall) 60rem, #f1e6cf); color: var(--color-ink);
-  }
-  [data-theme="night"] .journal {
-    --color-wall: #1b1815; --color-panel: #27231e; --color-inset: #13110f; --color-line: #4a4236; --color-ink: #f5eee0; --color-soft: #c4b9a5; --color-accent: #dfb668; --color-on-accent: #241c0e; --color-good: #a3cfa8; --color-bad: #ff9c85;
-    --brass: #b18d4c; --sage: #2c2d23;
-    background: radial-gradient(60rem 40rem at 100% 0, var(--sage), transparent 70%), linear-gradient(var(--color-wall) 60rem, #211d18);
-  }
-  .journal h1, .journal h2, .journal h3, .journal h4 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 480; letter-spacing: -0.022em; line-height: 1.04; }
-  .journal .button { border-radius: 4px; }
   .sheet { border-radius: 4px; border: 1px solid var(--color-line); background: var(--color-panel); box-shadow: 0 22px 40px -26px #0009; }
 
-  .ticket { display: inline-flex; align-items: center; min-height: 3.2rem; padding-inline: 1.6rem; font-size: 1.15rem; transition: background-color 160ms, box-shadow 160ms, translate 160ms; }
-  .ticket:hover { translate: 0 -2px; box-shadow: inset 0 1px #ffffff40, 0 12px 20px -10px #000b; }
-  .does { position: relative; padding-left: 1.6rem; }
-  .does::before { content: ""; position: absolute; left: 0.1rem; top: 0.45em; width: 0.6rem; height: 0.6rem; rotate: 45deg; background: var(--brass); }
-  /* Three prints on a table. The one under the pointer comes to the front. */
-  .collage { position: relative; aspect-ratio: 100 / 76; }
-  .collage img { position: absolute; height: auto; border: clamp(4px, 0.6vw, 9px) solid #fffdf7; border-radius: 2px; box-shadow: 0 1px 2px #0004, 0 24px 40px -20px #1a1005d0; transition: rotate 300ms, box-shadow 300ms; }
-  .collage-ghat { left: 0; top: 0; width: 66%; rotate: -2deg; }
-  .collage-home { right: 0; bottom: 4%; width: 68%; rotate: 1.2deg; }
-  .collage-map { left: 6%; bottom: 0; width: 26%; rotate: -3deg; }
-  .collage img:hover { z-index: 1; rotate: 0deg; box-shadow: 0 1px 2px #0004, 0 32px 50px -18px #1a1005; }
-  [data-theme="night"] .collage img { border-color: #e9dfca; }
-  [data-theme="night"] .collage-ghat { filter: brightness(0.86); }
-  @media (prefers-reduced-motion: reduce) { .journal * { transition: none !important; } }
-
-  /* Where Nidanix comes in, the paper ends and a charcoal station wall begins, in both themes. */
+  /* The part that touches a real app stands on the night colours of the bazaar, in both themes. */
   .depot, [data-theme="night"] .depot {
-    --color-wall: #171512; --color-panel: #29251f; --color-inset: #3a342b; --color-line: #51483a; --color-ink: #f5eee0; --color-soft: #c9bea9; --color-accent: #dfb668; --color-on-accent: #241c0e; --color-good: #a9d3a6; --color-bad: #ff9c85;
-    color: var(--color-ink); border-top: 1px solid var(--brass); background: radial-gradient(50rem 30rem at 85% 0, #3a3226, transparent), #1d1a16;
+    --color-wall: #14090a; --color-panel: #25120f; --color-inset: #311a15; --color-line: #573a30; --color-ink: #f9ede6; --color-soft: #cfb3b1; --color-accent: #e9b457; --color-on-accent: #2a0e16; --color-good: #74d3a0; --color-bad: #ff8f80;
+    color: var(--color-ink); border-top: 1px solid var(--brass); background: #14090a;
   }
+  .target-badge { position: absolute; top: 1.1rem; right: 1.1rem; padding: 0.3rem 0.9rem; border-radius: 4px; border: 1px solid #e9b457; background: #3a0c20; color: #fbeee6; font-size: 1rem; font-weight: 650; }
   .route > li { padding-top: 2rem; }
   .route > li::before { content: ""; position: absolute; top: 10px; left: 0; right: -2rem; border-top: 2px dashed var(--color-accent); }
   .route > li:last-child::before { right: 70%; }
