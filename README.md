@@ -17,7 +17,7 @@ Investigate. Reason. Respond. Recover.
 
 </div>
 
-**Live demo:** _link will be added after deployment_
+**Live demo: [anvik-ruby.vercel.app](https://anvik-ruby.vercel.app/)**. The free server sleeps when nobody uses it, so the first run can take about a minute to start. The recorded runs always work, and the rules engine needs no AI quota.
 
 ## What is it?
 
