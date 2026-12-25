@@ -4,6 +4,7 @@ services:
     name: anvik-api
     runtime: python
     plan: free
+    region: singapore
     rootDir: .
     buildCommand: pip install -e backend
     startCommand: cd backend && python -m alembic upgrade head && python -m anvik

@@ -36,7 +36,7 @@ If a model name no longer exists, change `LLM_FAST_ROUTES` or `LLM_STRONG_ROUTES
 
 ## 2. Database on Supabase
 
-1. Create a project and save the database password in your password manager.
+1. Create a project in the Singapore region, the same one as in `render.yaml`, and save the database password in your password manager.
 2. Open **Connect** and copy the **Session pooler** address. The direct address needs IPv6, which Render does not offer.
 3. Replace the password placeholder. Encode special characters in the password, for example `@` becomes `%40`.
 4. This address is your `DATABASE_URL`.
