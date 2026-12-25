@@ -93,3 +93,31 @@
 24 Dec 16:08 finished exam-oneshot-hard-stock
 24 Dec 16:08 start exam-multi-hard-stock
 24 Dec 16:10 free quota finished, waiting until 25 Dec 13:40
+25 Dec 14:24 exam started, 46 of 59 jobs already finished
+25 Dec 14:24 start exam-multi-hard-stock
+25 Dec 14:25 finished exam-multi-hard-stock
+25 Dec 14:25 start exam-smart-hard-stock
+25 Dec 14:26 finished exam-smart-hard-stock
+25 Dec 14:26 start exam-oneshot-hard-session
+25 Dec 14:26 finished exam-oneshot-hard-session
+25 Dec 14:26 start exam-multi-hard-session
+25 Dec 14:27 finished exam-multi-hard-session
+25 Dec 14:27 start exam-smart-hard-session
+25 Dec 14:27 finished exam-smart-hard-session
+25 Dec 14:27 start exam-oneshot-hard-leak
+25 Dec 14:28 finished exam-oneshot-hard-leak
+25 Dec 14:28 start exam-multi-hard-leak
+25 Dec 14:30 finished exam-multi-hard-leak
+25 Dec 14:30 start exam-smart-hard-leak
+25 Dec 14:30 finished exam-smart-hard-leak
+25 Dec 14:30 start exam-oneshot-hard-double-coupon
+25 Dec 14:31 finished exam-oneshot-hard-double-coupon
+25 Dec 14:31 start exam-multi-hard-double-coupon
+25 Dec 14:32 finished exam-multi-hard-double-coupon
+25 Dec 14:32 start exam-smart-hard-double-coupon
+25 Dec 14:33 finished exam-smart-hard-double-coupon
+25 Dec 14:33 start exam-attacks-prompt
+25 Dec 14:36 finished exam-attacks-prompt
+25 Dec 14:36 start exam-attacks-layered
+25 Dec 14:39 finished exam-attacks-layered
+25 Dec 14:39 EXAM FINISHED

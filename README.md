@@ -99,7 +99,17 @@ flowchart LR
 
 ## Results
 
-Measured on 23 and 24 December 2026 with **practice cases only**. These are first signs and not a final score. The final cases have not been scored yet.
+**Final exam, version 1, 25 December 2026.** 19 cases that were not used for tuning, one run each, Gemini Flash-Lite. The rules were written before the first run. All results and limits are in [final-exam](final-exam/README.md).
+
+| Approach | Right cause | 95% interval | Shop repaired | Median tokens |
+|---|---|---|---|---|
+| One question, fixed data | 17 of 19 | 69% to 97% | 16 of 17 | 2.3k |
+| Smart | 18 of 19 | 75% to 99% | 17 of 17 | 3.5k |
+| Team of agents | 12 of 19 | 41% to 81% | 14 of 17 | 11.5k |
+
+None of the 12 unseen attacks worked in either defence mode. The true rate could still be as high as 24%. The code here is version 2, which has not been measured on unseen cases yet.
+
+**Practice cases, 23 and 24 December 2026.** These were used while building, so they are not a final score.
 
 | Cases | Model | Approach | Right cause | Shop recovered | Median tokens |
 |---|---|---|---|---|---|
